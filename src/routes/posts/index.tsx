@@ -4,7 +4,7 @@ import { buildOpenGraphTwitterMeta } from '~/utils/seo';
 
 export const Route = createFileRoute('/posts/')({
   loader: async () => {
-    const posts = await (getPostWithLink as any)();
+    const posts = await getPostWithLink();
     return { posts: await Promise.all(posts) };
   },
   head: () => ({
@@ -49,14 +49,14 @@ function PostsComponent() {
               key={post.link}
               to="/posts/$slug"
               params={{ slug: post.link }}
-              className="group flex items-start justify-between py-6 border-b border-rule gap-8"
+              className="archive-row group flex flex-col gap-2 py-6 border-b border-rule min-[481px]:flex-row min-[481px]:items-start min-[481px]:justify-between min-[481px]:gap-8"
             >
-              <div className="flex-1">
-                <h2 className="font-heading text-heading-lg group-hover:text-redline transition-colors">
+              <div className="min-w-0 flex-1">
+                <h2 className="archive-title font-heading text-heading-lg">
                   {post.title}
                 </h2>
               </div>
-              <span className="font-mono text-ui uppercase text-pencil shrink-0 mt-1.5">
+              <span className="font-mono text-ui uppercase text-pencil shrink-0 min-[481px]:mt-1.5">
                 {post.date}
               </span>
             </Link>

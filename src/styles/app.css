@@ -11,7 +11,7 @@
 @theme {
   --color-paper: #ffffff;
   --color-ink: #111111;
-  --color-pencil: #999999;
+  --color-pencil: #737373;
   --color-redline: #e11d48;
   --color-redline-wash: #fff1f2;
   --color-rule: #e5e5e5;
@@ -73,11 +73,13 @@
   text-decoration: none;
   &::after {
     content: '';
-    @apply absolute left-0 bottom-0 w-0 h-[2px] bg-redline;
-    transition: width 0.3s ease;
+    @apply absolute left-0 bottom-0 w-full h-[2px] bg-redline;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease-out;
   }
-  &:hover::after {
-    @apply w-full;
+  &:focus-visible::after {
+    transform: scaleX(1);
   }
 }
 
@@ -96,7 +98,7 @@
 @keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -107,17 +109,15 @@
 @utility hero-stagger {
   & > * {
     opacity: 0;
-    animation: hero-rise 0.8s ease forwards;
+    animation: hero-rise 400ms cubic-bezier(.2, .8, .2, 1) both;
   }
-  & > *:nth-child(1) { animation-delay: 0.1s; }
-  & > *:nth-child(2) { animation-delay: 0.25s; }
-  & > *:nth-child(3) { animation-delay: 0.4s; }
-  & > *:nth-child(4) { animation-delay: 0.55s; }
+  & > *:nth-child(2) { animation-delay: 100ms; }
+  & > *:nth-child(3) { animation-delay: 200ms; }
 }
 
 @utility hero-fade {
   opacity: 0;
-  animation: hero-rise 0.8s ease forwards;
+  animation: hero-rise 400ms cubic-bezier(.2, .8, .2, 1) both;
 }
 
 @keyframes caret-blink {
@@ -131,7 +131,84 @@
 }
 
 @utility nav-link {
-  @apply font-mono text-ui uppercase text-pencil hover:text-ink transition-colors duration-200;
+  @apply font-mono text-ui uppercase text-pencil transition-colors duration-200 focus-visible:text-ink;
+}
+
+@layer components {
+  .row-link {
+    @apply block border-l-2 border-l-transparent transition-[background-color,border-color] duration-200;
+  }
+
+  .row-shift {
+    @apply transition-transform duration-200;
+  }
+
+  .row-title,
+  .archive-title,
+  .footer-link {
+    @apply transition-colors duration-200;
+  }
+
+  .row-link:focus-visible {
+    @apply border-l-redline bg-bleed;
+  }
+
+  .row-link:focus-visible .row-shift {
+    transform: translateX(1rem);
+  }
+
+  .row-link:focus-visible .row-title,
+  .archive-row:focus-visible .archive-title,
+  .footer-link:focus-visible {
+    @apply text-ink;
+  }
+
+  .archive-row {
+    @apply transition-colors duration-200;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .redaction-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-link:hover,
+    .footer-link:hover {
+      @apply text-ink;
+    }
+
+    .row-link:hover {
+      @apply border-l-redline bg-bleed;
+    }
+
+    .row-link:hover .row-shift {
+      transform: translateX(1rem);
+    }
+
+    .row-link:hover .row-title,
+    .archive-row:hover .archive-title {
+      @apply text-redline;
+    }
+
+    .project-card:hover {
+      @apply border-l-redline bg-bleed;
+    }
+
+    .project-card:hover .project-shift {
+      transform: translateX(1rem);
+    }
+
+    .project-card:hover .project-title {
+      @apply text-redline;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    button:active,
+    summary:active {
+      transform: scale(.98);
+    }
+  }
 }
 
 @utility drop-cap {
@@ -151,5 +228,41 @@
 
   ::selection {
     @apply bg-redline text-white;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--color-redline);
+    outline-offset: 3px;
+  }
+
+  button,
+  summary {
+    transition: transform 100ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.scroll-smooth {
+    scroll-behavior: auto;
+  }
+
+  .hero-stagger > *,
+  .hero-fade {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+
+  .caret {
+    animation: none;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }

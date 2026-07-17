@@ -5,7 +5,7 @@ import stripMarkdown from 'strip-markdown';
 
 export const getPostContent = createServerFn({ method: 'GET' })
   .middleware([staticFunctionMiddleware])
-  .inputValidator((slug: string) => slug)
+  .validator((slug: string) => slug)
   .handler(async ({ data: slug }) => {
     const fs = await import('node:fs/promises');
     const content = await fs.readFile(`posts/${slug}.md`, 'utf-8');

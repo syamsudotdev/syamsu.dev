@@ -53,13 +53,13 @@ function PostComponent() {
         <div className="max-w-prose mx-auto">
           <Link
             to="/posts"
-            className="inline-flex items-center font-mono text-ui uppercase text-pencil hover:text-ink transition-colors mb-8"
+            className="inline-flex min-h-11 items-center font-mono text-ui uppercase text-pencil transition-colors duration-200 focus-visible:text-ink mb-8"
           >
             <span className="mr-2">←</span>
             Back to writing
           </Link>
 
-          <h1 className="font-display text-display mb-6">
+          <h1 className="font-display text-[clamp(3.25rem,14vw,5rem)] leading-none tracking-[-0.02em] mb-6">
             {loaderData.title}
           </h1>
 
@@ -83,7 +83,7 @@ function PostComponent() {
           <article className="prose prose-lg max-w-none
             prose-headings:font-heading prose-headings:text-ink prose-headings:tracking-tight
             prose-p:font-body prose-p:text-body prose-p:text-ink/80
-            prose-a:text-redline prose-a:no-underline hover:prose-a:underline hover:prose-a:decoration-redline
+            prose-a:text-redline prose-a:no-underline
             prose-strong:text-ink
             prose-blockquote:border-l-2 prose-blockquote:border-redline prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-pencil
             prose-img:rounded-none prose-img:border prose-img:border-rule
@@ -206,7 +206,7 @@ function PostComponent() {
           </article>
 
           <div className="mt-16 pt-8 border-t border-rule flex justify-between items-center">
-            <Link to="/posts" className="redaction-link font-mono text-ui uppercase">
+            <Link to="/posts" className="redaction-link inline-flex min-h-11 items-center font-mono text-ui uppercase">
               ← Back to writing
             </Link>
           </div>

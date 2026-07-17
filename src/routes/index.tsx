@@ -2,10 +2,9 @@ import { useState } from 'react';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { buildOpenGraphTwitterMeta } from '~/utils/seo';
 import { getLatestPosts, PostDetailResult } from '~/lib/posts';
-import { useReveal } from '~/hooks/use-reveal';
 
 export const Route = createFileRoute('/')({
-  loader: () => (getLatestPosts as any)(),
+  loader: () => getLatestPosts(),
   head: () => ({
     meta: [
       { title: 'syamsu.dev' },
@@ -239,29 +238,6 @@ type ProjectData = {
 const MAX_TAGS = 5;
 const FEATURED_COUNT = 3;
 
-function RevealSection({
-  children,
-  className,
-  delay = 0,
-  ...props
-}: React.ComponentPropsWithoutRef<'section'> & { delay?: number }) {
-  const { ref, visible } = useReveal();
-  return (
-    <section
-      ref={ref}
-      className={className}
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? 'translateY(0)' : 'translateY(24px)',
-        transition: `opacity 0.7s ease ${delay}s, transform 0.7s ease ${delay}s`,
-      }}
-      {...props}
-    >
-      {children}
-    </section>
-  );
-}
-
 function ProjectCard({ data }: { data: ProjectData }) {
   const { title, shortDescription, description, tech, time } = data;
   const sortedTech = [...tech].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
@@ -269,13 +245,13 @@ function ProjectCard({ data }: { data: ProjectData }) {
   const hiddenCount = sortedTech.length - MAX_TAGS;
 
   return (
-    <div className="py-8 border-b border-rule group border-l-2 border-l-transparent hover:border-l-redline hover:bg-bleed transition-all duration-200">
-      <div className="flex flex-col lg:flex-row lg:gap-12 transition-transform duration-200 group-hover:translate-x-4">
+    <div className="project-card py-8 border-b border-rule border-l-2 border-l-transparent transition-[background-color,border-color] duration-200">
+      <div className="project-shift flex flex-col lg:flex-row lg:gap-12 transition-transform duration-200">
         <div className="lg:w-48 shrink-0 mb-4 lg:mb-0">
           <span className="font-mono text-ui uppercase text-pencil">{time}</span>
         </div>
         <div className="flex-1">
-          <h3 className="font-heading text-heading-lg mb-3 group-hover:text-redline transition-colors">
+          <h3 className="project-title font-heading text-heading-lg mb-3 transition-colors duration-200">
             {title}
           </h3>
           <p className="font-body text-body text-ink/80 mb-4">
@@ -315,16 +291,16 @@ function LatestPosts({ posts }: { posts: PostDetailResult[] }) {
           key={post.slug}
           to="/posts/$slug"
           params={{ slug: post.slug }}
-          className="group block py-6 border-b border-rule border-l-2 border-l-transparent hover:border-l-redline hover:bg-bleed transition-all duration-200"
+          className="row-link group py-6 border-b border-rule"
         >
-          <div className="flex items-start justify-between gap-8 transition-transform duration-200 group-hover:translate-x-4">
-            <div className="flex-1">
-              <h3 className="font-heading text-heading-lg mb-2 group-hover:text-redline transition-colors">
+          <div className="row-shift flex flex-col gap-2 min-[481px]:flex-row min-[481px]:items-start min-[481px]:justify-between min-[481px]:gap-8">
+            <div className="min-w-0 flex-1">
+              <h3 className="row-title font-heading text-heading-lg mb-2">
                 {post.title}
               </h3>
               <p className="text-pencil text-sm line-clamp-2">{post.short}</p>
             </div>
-            <span className="font-mono text-ui uppercase text-pencil shrink-0 mt-2">
+            <span className="font-mono text-ui uppercase text-pencil shrink-0 min-[481px]:mt-2">
               {post.date}
             </span>
           </div>
@@ -332,13 +308,13 @@ function LatestPosts({ posts }: { posts: PostDetailResult[] }) {
       ))}
       <Link
         to="/posts"
-        className="group block py-6 border-b border-rule border-l-2 border-l-transparent hover:border-l-redline hover:bg-bleed transition-all duration-200"
+        className="row-link group py-6 border-b border-rule"
       >
-        <div className="flex items-center justify-between transition-transform duration-200 group-hover:translate-x-4">
-          <span className="font-heading text-heading-lg group-hover:text-redline transition-colors">
+        <div className="row-shift flex items-center justify-between">
+          <span className="row-title font-heading text-heading-lg">
             View all writing
           </span>
-          <span className="text-redline text-2xl group-hover:translate-x-2 transition-transform">→</span>
+          <span className="text-redline text-2xl">→</span>
         </div>
       </Link>
     </div>
@@ -364,7 +340,7 @@ function ProjectsSection() {
           <button
             onClick={() => setShowAll(true)}
             className="w-full py-8 border-b border-rule font-mono text-ui uppercase text-pencil
-              hover:text-ink transition-colors flex items-center justify-between cursor-pointer"
+              transition-colors duration-200 focus-visible:text-ink flex items-center justify-between cursor-pointer"
           >
             <span>View {rest.length} more projects</span>
             <span className="text-redline">↓</span>
@@ -380,10 +356,9 @@ function HomeComponent() {
 
   return (
     <main className="min-h-screen">
-      {/* Hero Section — R3: staggered entrance */}
-      <section className="relative pt-32 pb-24 px-6">
+      <section className="relative pt-24 pb-12 px-6 sm:pt-32 sm:pb-24">
         <div className="max-w-content mx-auto relative">
-          <span className="page-number -left-4 top-0 hero-fade" style={{ animationDelay: '0.8s' }}>01</span>
+          <span className="page-number -left-4 top-0 hero-fade" style={{ animationDelay: '200ms' }} aria-hidden="true">01</span>
           <div className="relative z-10 max-w-prose mx-auto hero-stagger">
             <h1 className="font-display text-display mb-8">
               Mochamad Noor<br />Syamsu
@@ -394,15 +369,15 @@ function HomeComponent() {
               and modern ecosystems.
             </p>
             <div className="flex gap-6">
-              <a href="#works" className="redaction-link font-mono text-ui uppercase">
+              <a href="#works" className="redaction-link inline-flex min-h-11 items-center font-mono text-ui uppercase">
                 View work
               </a>
-              <Link to="/posts" className="redaction-link font-mono text-ui uppercase">
+              <Link to="/posts" className="redaction-link inline-flex min-h-11 items-center font-mono text-ui uppercase">
                 Read writing
               </Link>
             </div>
           </div>
-          <span className="annotation hidden lg:block absolute right-8 top-12 -rotate-3 hero-fade" style={{ animationDelay: '1s' }}>
+          <span className="annotation hidden lg:block absolute right-8 top-12 -rotate-3 hero-fade" style={{ animationDelay: '200ms' }} aria-hidden="true">
             ← hello
           </span>
         </div>
@@ -410,10 +385,9 @@ function HomeComponent() {
 
       <div className="section-rule max-w-content mx-auto" />
 
-      {/* Latest Writing — R1: scroll reveal */}
-      <RevealSection className="relative py-20 px-6">
+      <section className="relative py-20 px-6">
         <div className="max-w-content mx-auto relative">
-          <span className="page-number -left-4 top-0">02</span>
+          <span className="page-number -left-4 top-0" aria-hidden="true">02</span>
           <div className="relative z-10 max-w-prose mx-auto">
             <h2 className="font-mono text-ui uppercase tracking-widest text-pencil mb-10">
               Recent Writing
@@ -421,14 +395,13 @@ function HomeComponent() {
             <LatestPosts posts={latestPosts} />
           </div>
         </div>
-      </RevealSection>
+      </section>
 
       <div className="section-rule max-w-content mx-auto" />
 
-      {/* Projects — R1: scroll reveal, R4: collapse */}
-      <RevealSection id="works" className="relative py-20 px-6">
+      <section id="works" className="relative py-20 px-6">
         <div className="max-w-content mx-auto relative">
-          <span className="page-number -left-4 top-0">03</span>
+          <span className="page-number -left-4 top-0" aria-hidden="true">03</span>
           <div className="relative z-10 max-w-content mx-auto">
             <h2 className="font-mono text-ui uppercase tracking-widest text-pencil mb-10">
               Projects
@@ -436,14 +409,13 @@ function HomeComponent() {
             <ProjectsSection />
           </div>
         </div>
-      </RevealSection>
+      </section>
 
       <div className="section-rule max-w-content mx-auto" />
 
-      {/* About — R1: scroll reveal */}
-      <RevealSection id="about-me" className="relative py-20 px-6">
+      <section id="about-me" className="relative py-20 px-6">
         <div className="max-w-content mx-auto relative">
-          <span className="page-number -left-4 top-0">04</span>
+          <span className="page-number -left-4 top-0" aria-hidden="true">04</span>
           <div className="relative z-10 max-w-prose mx-auto">
             <h2 className="font-mono text-ui uppercase tracking-widest text-pencil mb-10">
               About
@@ -478,11 +450,11 @@ function HomeComponent() {
               </div>
             </div>
           </div>
-          <span className="annotation hidden lg:block absolute right-8 top-16 rotate-2">
+          <span className="annotation hidden lg:block absolute right-8 top-16 rotate-2" aria-hidden="true">
             proud of this
           </span>
         </div>
-      </RevealSection>
+      </section>
     </main>
   );
 }

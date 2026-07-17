@@ -6,11 +6,17 @@ import eslintConfigPrettier from 'eslint-config-prettier';
 
 /** @type {import('eslint').Linter.Config[]} */
 export default [
+  { ignores: ['dist/**', '.tanstack/**'] },
   { files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}'] },
   { languageOptions: { globals: { ...globals.browser, ...globals.node } } },
+  { settings: { react: { version: '19.2' } } },
   pluginJs.configs.recommended,
   ...tseslint.configs.recommended,
   pluginReact.configs.flat.recommended,
   pluginReact.configs.flat['jsx-runtime'],
+  {
+    files: ['**/*.{ts,tsx}'],
+    rules: { 'react/prop-types': 'off' },
+  },
   eslintConfigPrettier,
 ];

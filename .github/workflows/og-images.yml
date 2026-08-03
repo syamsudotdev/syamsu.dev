@@ -83,6 +83,7 @@ jobs:
             Auto-generated OG images from `scripts/og-template.html` and post frontmatter.
 
             Triggered by push to main that modified posts or the OG template.
+          assignees: syamsudotdev
           labels: og-images
           commit-message: 'meta: regenerate OG images'
           committer: github-actions[bot] <github-actions[bot]@users.noreply.github.com>

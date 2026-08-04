@@ -4,7 +4,10 @@ import {
   HeadContent,
   Outlet,
   Scripts,
+  useRouter,
+  useRouterState,
 } from '@tanstack/react-router';
+import { useEffect, useRef } from 'react';
 import Header from '~/components/header';
 import NotFound from '~/components/not-found';
 import '~/styles/app.css';
@@ -27,18 +30,25 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const normalizedPathname = normalizePathname(pathname);
+  const lang = isIndonesianRoute(normalizedPathname) ? 'id' : 'en';
+  const pendingKeyboardDestination = useRef<string | null>(null);
+
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang={lang} className="scroll-smooth">
       <head>
         <HeadContent />
       </head>
       <body className="flex relative flex-col">
-        <Header />
+        <a href="#main-content" className="skip-link">{lang === 'id' ? 'Lewati ke konten utama' : 'Skip to content'}</a>
+        <Header pathname={pathname} onKeyboardNavigation={(destination) => { pendingKeyboardDestination.current = destination; }} />
+        <FocusOnHeaderNavigation pendingKeyboardDestination={pendingKeyboardDestination} />
         <div className="h-[48px] xl:h-[56px]" />
         <Outlet />
         <footer className="py-16 px-6 border-t border-rule">
           <div className="max-w-prose mx-auto">
-            <div className="flex justify-between items-start">
+            <div className="flex flex-col gap-6 min-[481px]:flex-row min-[481px]:items-start min-[481px]:justify-between">
               <div>
                 <div className="font-mono text-ui uppercase tracking-widest text-pencil">
                   syamsu.dev
@@ -65,6 +75,34 @@ function RootComponent() {
       </body>
     </html>
   );
+}
+
+const indonesianRoutes = new Set(['/for/businesses', '/for/vet-clinics', '/proposal/sema-pet-care']);
+
+function normalizePathname(pathname: string) {
+  return pathname.replace(/\/+$/, '') || '/';
+}
+
+function isIndonesianRoute(pathname: string) {
+  return indonesianRoutes.has(pathname);
+}
+
+function FocusOnHeaderNavigation({
+  pendingKeyboardDestination,
+}: {
+  pendingKeyboardDestination: { current: string | null };
+}) {
+  const router = useRouter();
+
+  useEffect(() => router.subscribe('onRendered', ({ toLocation }) => {
+    const destination = pendingKeyboardDestination.current;
+    pendingKeyboardDestination.current = null;
+    if (destination === normalizePathname(toLocation.pathname)) {
+      document.getElementById('page-title')?.focus({ preventScroll: true });
+    }
+  }), [router, pendingKeyboardDestination]);
+
+  return null;
 }
 
 function ErrorBoundary({ error }: ErrorComponentProps) {

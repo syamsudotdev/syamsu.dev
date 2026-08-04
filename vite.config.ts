@@ -22,6 +22,10 @@ export default defineConfig({
           path: '/404',
           prerender: { enabled: true, outputPath: '/404.html' },
         },
+        {
+          path: '/proposal/sema-pet-care',
+          prerender: { enabled: true },
+        },
       ],
     }),
     react(),

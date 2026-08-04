@@ -1,458 +1,99 @@
-import { useState } from 'react';
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { buildOpenGraphTwitterMeta } from '~/utils/seo';
-import { getLatestPosts, PostDetailResult } from '~/lib/posts';
+import { getLatestPosts } from '~/lib/posts';
+import { buildPageHead } from '~/utils/seo';
 
 export const Route = createFileRoute('/')({
   loader: () => getLatestPosts(),
-  head: () => ({
-    meta: [
-      { title: 'syamsu.dev' },
-      { name: 'description', content: 'Mochamad Noor Syamsu Web Homepage' },
-      ...buildOpenGraphTwitterMeta({
-        title: 'syamsu.dev',
-        description: 'Mochamad Noor Syamsu Web Homepage',
-        imagePath: 'homepage.jpeg',
-      }),
-    ],
+  head: () => buildPageHead({
+    title: 'Mochamad Noor Syamsu — Software engineer',
+    description: 'Android and web engineer building useful products and practical digital improvements.',
+    path: '/',
+    imagePath: 'homepage.jpeg',
   }),
   component: HomeComponent,
 });
 
-const YEARS_EXP = (
-  (new Date().getTime() - new Date(2016, 7).getTime()) /
-  31_536_000_000
-)
-  .toString()
-  .split('.')[0];
-
-const PROJECTS = [
+const routes = [
   {
-    title: '99.co (Android & iOS)',
-    shortDescription:
-      'Native Android and iOS applications for property marketplace in Singapore.',
-    description: `
-Cobroke agent : feature to help agents to cobroke other agents' listed properties
-Featured agent : feature to help agents to showcase their profile in certain area
-Unlink Auto-Import : feature to help agents to unlink their auto-imported properties from automated sync
-      `.trim(),
-    time: '2024 - now',
-    tech: ['Android', 'GitHub', 'Java', 'iOS', 'Kotlin', 'Swift'],
+    to: '/for/recruiters' as const,
+    title: 'Hire an engineer',
+    detail: 'Android and web product work',
   },
   {
-    title: 'Mangkunegaran (React-Native, iOS, Android)',
-    shortDescription:
-      'A mobile application for Mangkunegaran Palace to showcase their collection and history.',
-    description: `
-Launched MVP in 3 months time
-Detox end-to-end tests
-      `.trim(),
-    time: '2024',
-    tech: [
-      'Android',
-      'Azure DevOps',
-      'Detox',
-      'Expo',
-      'iOS',
-      'React-Native',
-      'TypeScript',
-    ],
+    to: '/for/businesses' as const,
+    title: 'Improve a business',
+    detail: 'Practical digital improvement',
+    language: 'Bahasa Indonesia',
   },
   {
-    title: 'Merdeka Mengajar (NextJS, Playwright)',
-    shortDescription:
-      'A Progressive-Web-App to help teachers all accross Indonesia, providing upskilling courses, teaching materials, community, etc. Based on NextJS.',
-    description: `
-I was promoted in the early 2023 to a Full-stack Engineer position and tasked to help on the web platform. I am currently working on user event tracking, bugfixing, and end-to-end tests.
-      `.trim(),
-    time: '2023 - 2024',
-    tech: [
-      'NextJS',
-      'Gitlab',
-      'JIRA',
-      'TypeScript',
-      'ReactJS',
-      'Playwright',
-      'Tailwind CSS',
-    ],
-  },
-  {
-    title: 'Merdeka Mengajar (Android)',
-    shortDescription:
-      'A native Android application on Android to help teachers all accross Indonesia, providing upskilling courses, teaching materials, communities, etc. Based on Kotlin, Jetpack Compose, and Jetpack Compose Navigation.',
-    description: `
-Currently working on its core products :
-  Home : homepage dedicated to many of Merdeka Mengajar products
-  Ide Praktik : examples of teaching approaches and tools
-  Untuk Anda : curated articles, videos, documents
-  Pencarian : global search for teaching materials with over 7000 available content
-  Profil : profile page for teachers to showcase their achieved certificates, self-pace learning, and portofolios
-  In-app browser : a wrapper inside our app specifically engineered to support our PWA platforms with JavaScript bridge interface
-      `.trim(),
-    time: '2022 - 2024',
-    tech: [
-      'Android',
-      'Dagger 2',
-      'Gitlab',
-      'JIRA',
-      'JUnit 4',
-      'JUnit 5',
-      'Android LiveData',
-      'Robolectric',
-      'Kotlin',
-      'Kotlin Coroutine',
-      'ViewModel',
-      'Jetpack Compose',
-      'Jetpack Compose Navigation',
-      'Ktor',
-      'Firebase A/B Testing',
-      'Firebase Authentication',
-      'Firebase Remote Config',
-      'Firebase Crashlytics',
-      'WebView',
-    ],
-  },
-  {
-    title: 'Monika',
-    shortDescription:
-      'An open-source software initiative by Hyperjump Technology. Monika is a command-line interface application based on NodeJS to monitor internet service health.',
-    description: `
-Currently contributing as one of its maintainers.
-      `.trim(),
-    time: '2022 - Now',
-    tech: ['NodeJS', 'Oclif', 'TypeScript', 'GitHub', 'Tailwind CSS'],
-  },
-  {
-    title: 'Lyfe Pintar',
-    shortDescription:
-      'A web app to create online resume, job listing, and job application.',
-    description: `
-Launched MVP in 3 months time
-Backoffice report with Looker Studio
-Search job listing with Algolia Search
-      `.trim(),
-    time: '2023',
-    tech: [
-      'Azure DevOps Repository',
-      'Azure DevOps Repository',
-      'Azure DevOps Boards',
-      'Algolia Search',
-      'ReactJS',
-      'TypeScript',
-      'Firebase Authentication',
-      'Firebase Cloud Storage',
-      'Firebase Cloud Firestore',
-      'Firebase Hosting',
-      'Firebase Emulator',
-      'Firebase Remote Config',
-      'AirTable',
-      'Google Analytics',
-      'Google BigQuery',
-      'Google Looker Studio',
-      'TypeScript',
-      'Tailwind CSS',
-    ],
-  },
-  {
-    title: 'Credikini',
-    shortDescription: 'A Buy-Now-Pay-Later MVP native android application.',
-    description: `
-Created MVP from scratch in 3 months with features below :
-Registration, login, logout
-KYC form
-Transactions
-      `.trim(),
-    time: '2021',
-    tech: [
-      'Android',
-      'Kotlin',
-      'AndroidX Navigation',
-      'LiveData',
-      'Android ViewModel',
-      'AndroidX CameraX',
-    ],
-  },
-  {
-    title: 'Aruna Heroes',
-    shortDescription:
-      'A native android application working as a client for Odoo ERP.',
-    description: `
-Launched MVP from scratch in 3 months (offline-first application, unit tests, continous integration, app authentication, purchase order, manage contacts)
-Offline-first app engineered using Android Work Manager and Android Room Database
-Led and grew team from 2 android engineers to 4 android engineers
-Enforced team culture to maintain continous integration, unit tests, and code review
-      `.trim(),
-    time: '2020 - 2021',
-    tech: [
-      'Android',
-      'Kotlin',
-      'AndroidX Navigation',
-      'Android LiveData',
-      'Android ViewModel',
-      'Android Room Database',
-      'Android Work Manager',
-      'Retrofit',
-      'JIRA',
-      'Gitlab',
-      'Gitlab Pipeline',
-      'Moshi JSON parser',
-    ],
-  },
-  {
-    title: 'Cakap Android',
-    shortDescription:
-      'A native android application for Edtech company to schedule and learn new language in video call and chat.',
-    description: `
-Migrated Java codebase to full Kotlin
-Worked closely with Vietnamese team in English
-Created full-featured chat with Qiscus SDK
-Created full-featured payment with Midtrans SDK
-Led and grew team from 2 android engineers to 4 android engineers
-Managed android engineers' workload
-      `.trim(),
-    time: '2018 - 2020',
-    tech: [
-      'Android',
-      'Kotlin',
-      'Android LiveData',
-      'Android ViewModel',
-      'Retrofit',
-      'RxJava 2',
-      'JIRA',
-      'Gitlab',
-      'Gson JSON parser',
-      'Agora Video Call SDK',
-      'Qiscus Chat SDK',
-    ],
+    to: '/work' as const,
+    title: 'Explore work',
+    detail: 'Products, platforms, and notes',
   },
 ];
 
-type ProjectData = {
-  title: string;
-  shortDescription: string;
-  description: string;
-  tech: string[];
-  time: string;
-};
-
-const MAX_TAGS = 5;
-const FEATURED_COUNT = 3;
-
-function ProjectCard({ data }: { data: ProjectData }) {
-  const { title, shortDescription, description, tech, time } = data;
-  const sortedTech = [...tech].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
-  const visibleTech = sortedTech.slice(0, MAX_TAGS);
-  const hiddenCount = sortedTech.length - MAX_TAGS;
-
-  return (
-    <div className="project-card py-8 border-b border-rule border-l-2 border-l-transparent transition-[background-color,border-color] duration-200">
-      <div className="project-shift flex flex-col lg:flex-row lg:gap-12 transition-transform duration-200">
-        <div className="lg:w-48 shrink-0 mb-4 lg:mb-0">
-          <span className="font-mono text-ui uppercase text-pencil">{time}</span>
-        </div>
-        <div className="flex-1">
-          <h3 className="project-title font-heading text-heading-lg mb-3 transition-colors duration-200">
-            {title}
-          </h3>
-          <p className="font-body text-body text-ink/80 mb-4">
-            {shortDescription}
-          </p>
-          <div className="space-y-1 mb-4">
-            {description.split('\n').map((line, index) => (
-              <p key={index} className="text-pencil text-sm flex items-start">
-                <span className="text-redline mr-2">—</span>
-                {line.replace(/^- /, '')}
-              </p>
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {visibleTech.map((t, i) => (
-              <span key={i} className="font-mono text-[11px] uppercase text-pencil">
-                {t}{i < visibleTech.length - 1 ? ' ·' : ''}
-              </span>
-            ))}
-            {hiddenCount > 0 && (
-              <span className="font-mono text-[11px] uppercase text-redline">
-                +{hiddenCount}
-              </span>
-            )}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function LatestPosts({ posts }: { posts: PostDetailResult[] }) {
-  return (
-    <div className="space-y-0">
-      {posts.map((post) => (
-        <Link
-          key={post.slug}
-          to="/posts/$slug"
-          params={{ slug: post.slug }}
-          className="row-link group py-6 border-b border-rule"
-        >
-          <div className="row-shift flex flex-col gap-2 min-[481px]:flex-row min-[481px]:items-start min-[481px]:justify-between min-[481px]:gap-8">
-            <div className="min-w-0 flex-1">
-              <h3 className="row-title font-heading text-heading-lg mb-2">
-                {post.title}
-              </h3>
-              <p className="text-pencil text-sm line-clamp-2">{post.short}</p>
-            </div>
-            <span className="font-mono text-ui uppercase text-pencil shrink-0 min-[481px]:mt-2">
-              {post.date}
-            </span>
-          </div>
-        </Link>
-      ))}
-      <Link
-        to="/posts"
-        className="row-link group py-6 border-b border-rule"
-      >
-        <div className="row-shift flex items-center justify-between">
-          <span className="row-title font-heading text-heading-lg">
-            View all writing
-          </span>
-          <span className="text-redline text-2xl">→</span>
-        </div>
-      </Link>
-    </div>
-  );
-}
-
-function ProjectsSection() {
-  const [showAll, setShowAll] = useState(false);
-  const featured = PROJECTS.slice(0, FEATURED_COUNT);
-  const rest = PROJECTS.slice(FEATURED_COUNT);
-
-  return (
-    <div>
-      {featured.map((data) => (
-        <ProjectCard key={`${data.title}-${data.time}`} data={data} />
-      ))}
-      {rest.length > 0 && (
-        showAll ? (
-          rest.map((data) => (
-            <ProjectCard key={`${data.title}-${data.time}`} data={data} />
-          ))
-        ) : (
-          <button
-            onClick={() => setShowAll(true)}
-            className="w-full py-8 border-b border-rule font-mono text-ui uppercase text-pencil
-              transition-colors duration-200 focus-visible:text-ink flex items-center justify-between cursor-pointer"
-          >
-            <span>View {rest.length} more projects</span>
-            <span className="text-redline">↓</span>
-          </button>
-        )
-      )}
-    </div>
-  );
-}
-
 function HomeComponent() {
   const latestPosts = Route.useLoaderData();
+  const latestPost = latestPosts[0];
 
   return (
-    <main className="min-h-screen">
-      <section className="relative pt-24 pb-12 px-6 sm:pt-32 sm:pb-24">
-        <div className="max-w-content mx-auto relative">
-          <span className="page-number -left-4 top-0 hero-fade" style={{ animationDelay: '200ms' }} aria-hidden="true">01</span>
-          <div className="relative z-10 max-w-prose mx-auto hero-stagger">
-            <h1 className="font-display text-display mb-8">
-              Mochamad Noor<br />Syamsu
-            </h1>
-            <p className="font-body text-body text-ink/80 max-w-md mb-8">
-              Software engineer who writes about building things.
-              {' '}{YEARS_EXP} years crafting with Kotlin, TypeScript,
-              and modern ecosystems.
-            </p>
-            <div className="flex gap-6">
-              <a href="#works" className="redaction-link inline-flex min-h-11 items-center font-mono text-ui uppercase">
-                View work
-              </a>
-              <Link to="/posts" className="redaction-link inline-flex min-h-11 items-center font-mono text-ui uppercase">
-                Read writing
-              </Link>
-            </div>
+    <main id="main-content" tabIndex={-1} className="min-h-screen">
+      <section className="px-6 pt-8 pb-10 sm:pt-12 sm:pb-16">
+        <div className="mx-auto max-w-content">
+          <div className="max-w-prose">
+            <p className="mb-4 font-mono text-ui uppercase tracking-widest text-redline">Software engineer · product partner</p>
+            <h1 id="page-title" tabIndex={-1} className="font-display text-[clamp(3.25rem,14vw,5.5rem)] leading-[0.9] tracking-[-0.02em]">Mochamad Noor Syamsu</h1>
+            <p className="mt-5 max-w-md font-body text-body text-ink/80">I build dependable Android and web products, and help teams choose the next useful digital improvement.</p>
           </div>
-          <span className="annotation hidden lg:block absolute right-8 top-12 -rotate-3 hero-fade" style={{ animationDelay: '200ms' }} aria-hidden="true">
-            ← hello
-          </span>
-        </div>
-      </section>
 
-      <div className="section-rule max-w-content mx-auto" />
-
-      <section className="relative py-20 px-6">
-        <div className="max-w-content mx-auto relative">
-          <span className="page-number -left-4 top-0" aria-hidden="true">02</span>
-          <div className="relative z-10 max-w-prose mx-auto">
-            <h2 className="font-mono text-ui uppercase tracking-widest text-pencil mb-10">
-              Recent Writing
-            </h2>
-            <LatestPosts posts={latestPosts} />
-          </div>
-        </div>
-      </section>
-
-      <div className="section-rule max-w-content mx-auto" />
-
-      <section id="works" className="relative py-20 px-6">
-        <div className="max-w-content mx-auto relative">
-          <span className="page-number -left-4 top-0" aria-hidden="true">03</span>
-          <div className="relative z-10 max-w-content mx-auto">
-            <h2 className="font-mono text-ui uppercase tracking-widest text-pencil mb-10">
-              Projects
-            </h2>
-            <ProjectsSection />
-          </div>
-        </div>
-      </section>
-
-      <div className="section-rule max-w-content mx-auto" />
-
-      <section id="about-me" className="relative py-20 px-6">
-        <div className="max-w-content mx-auto relative">
-          <span className="page-number -left-4 top-0" aria-hidden="true">04</span>
-          <div className="relative z-10 max-w-prose mx-auto">
-            <h2 className="font-mono text-ui uppercase tracking-widest text-pencil mb-10">
-              About
-            </h2>
-            <div className="space-y-6 font-body text-body">
-              <p>
-                I am a Full Stack Engineer specializing in Android and web
-                development. My methodology prioritizes clean architecture,
-                maintainability, and performance.
-              </p>
-              <p>
-                Leveraging Kotlin for mobile and TypeScript for web, I build
-                scalable systems that solve complex problems. My experience
-                spans from initial MVP delivery to maintaining high-traffic
-                platforms.
-              </p>
-              <p>
-                Precision in documentation and clarity in code are my core
-                principles. I believe software should be as legible as it is
-                functional.
-              </p>
-            </div>
-            <div className="mt-12 pt-8 border-t border-rule">
-              <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase text-pencil">
-                {['Kotlin', 'TypeScript', 'NextJS', 'Firebase', 'Android', 'ReactJS'].map(
-                  (skill) => (
-                    <span key={skill} className="flex items-center gap-2">
-                      <span className="text-redline">→</span> {skill}
+          <nav className="mt-8" aria-label="Choose a path">
+            <p className="mb-3 font-mono text-ui uppercase tracking-widest text-pencil">Choose a path</p>
+            <div className="grid gap-2 md:grid-cols-[1.25fr_1fr] md:gap-4">
+              {routes.map((route, index) => (
+                <Link
+                  key={route.to}
+                  to={route.to}
+                  className={`route-choice pressable ${index === 0 ? 'md:row-span-2' : ''}`}
+                >
+                  <span className="min-w-0">
+                    <span className="flex items-center gap-3 font-heading text-[1.35rem] leading-tight text-ink md:text-heading-lg">
+                      {route.title}
+                      {route.language && <span className="font-mono text-[10px] uppercase tracking-wider text-pencil">{route.language}</span>}
                     </span>
-                  )
-                )}
-              </div>
+                    <span className="mt-1 hidden font-body text-body text-ink/70 md:block">{route.detail}</span>
+                  </span>
+                  <span className="font-mono text-xl text-redline" aria-hidden="true">→</span>
+                </Link>
+              ))}
+            </div>
+          </nav>
+        </div>
+      </section>
+
+      <div className="section-rule mx-auto max-w-content" />
+
+      <section className="px-6 py-10 sm:py-14" aria-labelledby="proof-heading">
+        <div className="mx-auto max-w-content">
+          <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-10">
+            <div>
+              <p id="proof-heading" className="font-mono text-ui uppercase tracking-widest text-pencil">Compact proof</p>
+              <p className="mt-3 max-w-md font-body text-body text-ink/80">Since 2016: Kotlin, TypeScript, Android, iOS, and web work from MVPs to maintained products.</p>
+            </div>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-ui uppercase text-pencil">
+              <span>Product delivery</span>
+              <span>Maintenance</span>
+              <span>Technical clarity</span>
             </div>
           </div>
-          <span className="annotation hidden lg:block absolute right-8 top-16 rotate-2" aria-hidden="true">
-            proud of this
-          </span>
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-rule pt-5">
+            <Link to="/posts" className="redaction-link pressable inline-flex min-h-11 items-center font-mono text-ui uppercase">View all writing</Link>
+            {latestPost && (
+              <Link to="/posts/$slug" params={{ slug: latestPost.slug }} className="redaction-link pressable inline-flex min-h-11 items-center font-mono text-ui uppercase">
+                Latest: {latestPost.title}
+              </Link>
+            )}
+            <a href="mailto:hi@syamsu.dev" className="redaction-link pressable inline-flex min-h-11 items-center font-mono text-ui uppercase">Contact</a>
+          </div>
         </div>
       </section>
     </main>

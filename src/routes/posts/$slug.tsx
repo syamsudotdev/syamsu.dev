@@ -29,7 +29,9 @@ export const Route = createFileRoute('/posts/$slug')({
         ...buildOpenGraphTwitterMeta({
           title: `${loaderData.title} — syamsu.dev`,
           description: loaderData.short,
+          path: `/posts/${params.slug}`,
           imagePath: `${params.slug}.jpeg`,
+          type: 'article',
         }),
       ],
     };
@@ -47,19 +49,19 @@ function PostComponent() {
   };
 
   return (
-    <main className="min-h-screen bg-paper">
+    <main id="main-content" tabIndex={-1} className="min-h-screen bg-paper">
       {/* Header */}
       <section className="pt-20 pb-12 px-6 border-b border-rule">
         <div className="max-w-prose mx-auto">
           <Link
             to="/posts"
-            className="inline-flex min-h-11 items-center font-mono text-ui uppercase text-pencil transition-colors duration-200 focus-visible:text-ink mb-8"
+            className="inline-flex min-h-11 items-center font-mono text-ui uppercase text-pencil transition-colors duration-[160ms] ease-out focus-visible:text-ink mb-8"
           >
             <span className="mr-2">←</span>
             Back to writing
           </Link>
 
-          <h1 className="font-display text-[clamp(3.25rem,14vw,5rem)] leading-none tracking-[-0.02em] mb-6">
+          <h1 id="page-title" tabIndex={-1} className="font-display text-[clamp(3.25rem,14vw,5rem)] leading-none tracking-[-0.02em] mb-6">
             {loaderData.title}
           </h1>
 

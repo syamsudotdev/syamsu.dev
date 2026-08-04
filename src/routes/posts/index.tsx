@@ -17,6 +17,7 @@ export const Route = createFileRoute('/posts/')({
       ...buildOpenGraphTwitterMeta({
         title: 'Writing — syamsu.dev',
         description: 'Mochamad Noor Syamsu Web Homepage - Posts',
+        path: '/posts',
         imagePath: 'posts.jpeg',
       }),
     ],
@@ -28,10 +29,10 @@ function PostsComponent() {
   const { posts } = Route.useLoaderData();
 
   return (
-    <main className="min-h-screen bg-paper">
+    <main id="main-content" tabIndex={-1} className="min-h-screen bg-paper">
       <section className="pt-24 pb-8 px-6">
         <div className="max-w-prose mx-auto">
-          <h1 className="font-display text-display mb-4">
+          <h1 id="page-title" tabIndex={-1} className="font-display text-display mb-4">
             Writing
           </h1>
           <p className="text-pencil font-body text-body">

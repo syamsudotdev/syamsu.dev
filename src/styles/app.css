@@ -76,7 +76,7 @@
     @apply absolute left-0 bottom-0 w-full h-[2px] bg-redline;
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 180ms ease-out;
+    transition: transform 160ms ease-out;
   }
   &:focus-visible::after {
     transform: scaleX(1);
@@ -87,74 +87,56 @@
   @apply w-full h-px bg-rule;
 }
 
-@utility page-number {
-  @apply absolute text-[12rem] font-display font-normal text-ink/4 select-none pointer-events-none leading-none;
-}
-
 @utility annotation {
   @apply font-annotation text-redline text-annotation italic;
 }
 
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@utility hero-stagger {
-  & > * {
-    opacity: 0;
-    animation: hero-rise 400ms cubic-bezier(.2, .8, .2, 1) both;
-  }
-  & > *:nth-child(2) { animation-delay: 100ms; }
-  & > *:nth-child(3) { animation-delay: 200ms; }
-}
-
-@utility hero-fade {
-  opacity: 0;
-  animation: hero-rise 400ms cubic-bezier(.2, .8, .2, 1) both;
-}
-
-@keyframes caret-blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
-
 @utility caret {
   @apply inline-block w-[2px] bg-redline align-middle;
-  animation: caret-blink 1.1s steps(1) infinite;
 }
 
 @utility nav-link {
-  @apply font-mono text-ui uppercase text-pencil transition-colors duration-200 focus-visible:text-ink;
+  @apply inline-flex min-h-11 items-center font-mono text-ui uppercase text-pencil transition-colors duration-[160ms] ease-out focus-visible:text-ink;
+}
+
+@utility pressable {
+  @apply transition-transform duration-100 ease-out;
+  &:active {
+    transform: scale(.98);
+  }
+}
+
+@utility route-choice {
+  @apply flex min-h-14 items-center justify-between gap-4 border border-rule bg-paper px-5 py-3 transition-[background-color,border-color,color] duration-[160ms] ease-out focus-visible:border-redline focus-visible:bg-redline-wash;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @apply border-redline bg-redline-wash;
+    }
+  }
+
+  @media (min-width: 768px) {
+    @apply min-h-36 p-8;
+  }
+}
+
+@utility skip-link {
+  @apply fixed left-6 top-3 z-[60] -translate-y-20 border border-redline bg-paper px-4 py-3 font-mono text-ui uppercase text-ink transition-transform duration-[160ms] ease-out focus:translate-y-0;
 }
 
 @layer components {
   .row-link {
-    @apply block border-l-2 border-l-transparent transition-[background-color,border-color] duration-200;
-  }
-
-  .row-shift {
-    @apply transition-transform duration-200;
+    @apply block border-l-2 border-l-transparent transition-[background-color,border-color] duration-[160ms] ease-out;
   }
 
   .row-title,
   .archive-title,
   .footer-link {
-    @apply transition-colors duration-200;
+    @apply transition-colors duration-[160ms] ease-out;
   }
 
   .row-link:focus-visible {
     @apply border-l-redline bg-bleed;
-  }
-
-  .row-link:focus-visible .row-shift {
-    transform: translateX(1rem);
   }
 
   .row-link:focus-visible .row-title,
@@ -164,7 +146,7 @@
   }
 
   .archive-row {
-    @apply transition-colors duration-200;
+    @apply transition-colors duration-[160ms] ease-out;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -181,33 +163,11 @@
       @apply border-l-redline bg-bleed;
     }
 
-    .row-link:hover .row-shift {
-      transform: translateX(1rem);
-    }
-
     .row-link:hover .row-title,
     .archive-row:hover .archive-title {
       @apply text-redline;
     }
 
-    .project-card:hover {
-      @apply border-l-redline bg-bleed;
-    }
-
-    .project-card:hover .project-shift {
-      transform: translateX(1rem);
-    }
-
-    .project-card:hover .project-title {
-      @apply text-redline;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    button:active,
-    summary:active {
-      transform: scale(.98);
-    }
   }
 }
 
@@ -237,10 +197,11 @@
     outline-offset: 3px;
   }
 
-  button,
-  summary {
-    transition: transform 100ms ease-out;
+  #page-title:focus {
+    outline: 2px solid var(--color-redline);
+    outline-offset: 3px;
   }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -248,15 +209,16 @@
     scroll-behavior: auto;
   }
 
-  .hero-stagger > *,
-  .hero-fade {
-    opacity: 1;
-    animation: none;
-    transform: none;
+  .redaction-link::after {
+    transition: none;
+    transform: scaleX(1);
   }
 
-  .caret {
-    animation: none;
+  .menu-panel,
+  .faq-icon,
+  .pressable:active {
+    transition: none;
+    transform: none !important;
   }
 
   *,

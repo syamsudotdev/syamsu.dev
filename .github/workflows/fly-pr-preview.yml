@@ -1,0 +1,40 @@
+name: Fly PR Preview
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+env:
+  FLY_REGION: sin
+  FLY_ORG: personal
+
+jobs:
+  review_app:
+    name: Deploy PR app
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pr-${{ github.event.number }}
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      pull-requests: write
+      deployments: write
+
+    environment:
+      # Surface PR preview URL in the PR UI.
+      name: pr-${{ github.event.number }}
+      url: ${{ steps.deploy.outputs.url }}
+
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+
+      - name: Deploy PR app to Fly.io
+        id: deploy
+        uses: superfly/fly-pr-review-apps@f5d85309215d5700e7a42faf9aa5e9a718aaef7c
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        with:
+          # ponytail: Fly app names must be DNS-safe, so replace dot in repo name.
+          name: pr-${{ github.event.number }}-${{ replace(github.event.repository.name, '.', '-') }}
+          region: ${{ env.FLY_REGION }}
+          org: ${{ env.FLY_ORG }}

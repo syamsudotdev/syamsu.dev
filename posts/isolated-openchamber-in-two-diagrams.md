@@ -10,13 +10,13 @@ layout = "layouts/blog.tsx"
 
 *Reading time: about 8 minutes.*
 
-My AI coding agents run in one locked-down Docker container. I talk only to a lead session, and it works across many repos.
+My AI coding agents run in one locked-down Docker container. A lead session is the only agent I talk to, and it works across many repos.
 
 ## TL;DR
 
 - **Where it runs:** one Docker container runs OpenChamber (the web UI) and OpenCode (the agent engine). The container has a read-only root file system and no Linux capabilities. Its default limits are 12 CPUs, 20 GB of RAM, and 1,024 processes.
-- **How I work:** I talk only to a lead session, the agent that plans and checks the work. The lead session hands off outcomes to child sessions, which are separate agent chats. Each child session uses subagents (6 specialist agents), skills (74 instruction packs), and the toolchain in the image.
-- **Project groups:** my only split is two project groups: full-time office projects and personal projects. I start a lead session in the folder of one group. It works across many repos and folders there.
+- **How the work flows:** a lead session is the agent that plans and checks the work. It hands off outcomes to child sessions, which are separate agent chats. Each child session uses subagents (6 specialist agents), skills (74 instruction packs), and the toolchain in the image.
+- **Project groups:** my only split is two project groups: full-time office projects and personal projects. Each lead session that I start runs in the folder of one group and works across many repos and folders there.
 - **The rule that holds it together:** every result comes back with proof: what ran, and what it showed.
 - **The code:** [openchamber-isolated on GitHub](https://github.com/syamsudotdev/openchamber-isolated).
 
@@ -29,17 +29,17 @@ My AI coding agents run in one locked-down Docker container. I talk only to a le
 
 ## Diagram 1: how the running software connects
 
-**All agent work happens inside one container. Everything I want to keep lives outside it.**
+**All agent work happens inside one container. Everything that must survive a rebuild lives outside the image.**
 
-[![Runtime diagram. My browser reaches OpenChamber in a locked-down Docker container. Inside, OpenChamber connects to OpenCode, which runs the agents and their toolchain; outside are AI models, work services, phones, and storage.](/images/openchamber-isolated-runtime.svg)](/images/openchamber-isolated-runtime.svg)
+[![Runtime diagram. A browser reaches OpenChamber in a locked-down Docker container. Inside, OpenChamber connects to OpenCode, which runs the agents and their toolchain; outside are AI models, work services, phones, and storage.](/images/openchamber-isolated-runtime.svg)](/images/openchamber-isolated-runtime.svg)
 
 *Tap a diagram to open it at full size.*
 
 ### One request, step by step
 
-**A message goes from my browser to the agents and the work comes back to folders on my machine.**
+**A message goes from the browser to the agents, and the work comes back to folders on the host.**
 
-1. I open OpenChamber in my browser through a Cloudflare tunnel or my local network. It listens on port 3000 and asks for a password.
+1. The browser reaches OpenChamber through a Cloudflare tunnel or the local network. OpenChamber listens on port 3000 and asks for a password.
 2. OpenChamber is configured to reach OpenCode in the same container at `127.0.0.1`.
 3. OpenCode runs the agents. The agents call AI models outside the container. The default preset uses Claude through the Claude Agent provider and OpenCode Go.
 4. The agents use the toolchain in the image: Android SDK and CLI, Java 25, Chromium with Playwright, Maestro, `gh`, and `uv`.
@@ -64,29 +64,29 @@ The container uses the host network. The limits do not make a network service pr
 
 ### What happens at startup
 
-**Startup adds the bundled setup without touching my changes.**
+**Startup adds the bundled setup without touching your changes.**
 
 1. The entrypoint copies the bundled agents, skills, and settings into the config folder.
-2. It adds only missing files. It never overwrites an existing file, so my changes stay.
+2. It adds only missing files. It never overwrites an existing file, so your changes stay.
 3. It starts OpenChamber on port 3000.
 
-> **Takeaway:** I can delete and rebuild the image at any time. My work and my settings stay.
+> **Takeaway:** you can delete and rebuild the image at any time. Your work and your settings stay.
 
 ## Diagram 2: how I work with agents
 
-**I give a lead session a goal. It plans, hands off the work, checks the proof, and asks me only what it cannot decide.**
+**A lead session takes my goal. It plans, hands off the work, checks the proof, and asks me only what it cannot decide.**
 
 These are my own working rules for the agents. The repository bundles some of them as agent instructions, and the agents can still break them.
 
-[![Workflow diagram. I give a lead session a goal and approvals, and it sends me a digest. The lead session hands off outcomes to child sessions, where an orchestrator uses six subagents, skills, the toolchain, and MCP services.](/images/openchamber-isolated-workflow.svg)](/images/openchamber-isolated-workflow.svg)
+[![Workflow diagram. A lead session gets a goal and approvals from me and returns a digest. The lead session hands off outcomes to child sessions, where an orchestrator uses six subagents, skills, the toolchain, and MCP services.](/images/openchamber-isolated-workflow.svg)](/images/openchamber-isolated-workflow.svg)
 
 ### The loop, step by step
 
-**Seven steps. I act in the first three, and I answer the digest at the end.**
+**Seven steps. My part is the first three steps and the answer to the digest at the end.**
 
-1. **Goal.** I open a lead session in OpenChamber, in the folder of one project group. I state the outcome in my own words. Most of my first prompts are vague.
-2. **Deepen.** So I invoke the `/brow` skill on that prompt first. It returns a rewritten prompt with the same goal and scope. Then it stops. I read the rewritten prompt and ask the lead session to start.
-3. **Plan.** The lead session writes the brief (the goal and the rules) from the rewritten prompt. It inspects the code read-only and shows me a plan. My agent rules require my approval before any change.
+1. **Goal.** I open a lead session in OpenChamber, in the folder of one project group, and state the outcome. Most of my first prompts are vague.
+2. **Deepen.** So I invoke the `/brow` skill on that prompt first. It returns a rewritten prompt with the same goal and scope. Then it stops. Work waits until I read the rewritten prompt and ask the lead session to start.
+3. **Plan.** The lead session writes the brief (the goal and the rules) from the rewritten prompt. It inspects the code read-only and presents a plan. My agent rules require my approval before any change.
 4. **Hand off.** Child sessions and subagents get outcomes and a check to run, not a list of steps.
 5. **Build.** The agents load the skills that match the task and use the toolchain.
 6. **Prove.** Each answer comes with proof. The lead session sends gaps back.
@@ -94,21 +94,21 @@ These are my own working rules for the agents. The repository bundles some of th
 
 ### What `/brow` does
 
-**`/brow` adds depth to a prompt without making the task bigger.** It ships with the image, in the `agent-workflow` skill group. Nothing runs it for me. I invoke it myself.
+**`/brow` adds depth to a prompt without making the task bigger.** It ships with the image, in the `agent-workflow` skill group. Nothing runs it for me. It runs when I invoke it.
 
-1. **Four short assessments.** For my prompt, it states:
-   - what a top professional would do that my prompt does not ask for;
+1. **Four short assessments.** For a prompt, it states:
+   - what a top professional would do that the prompt does not ask for;
    - the least-processed source material to start from, instead of summaries;
    - the specific methods and tools, and what each one adds;
-   - the evidence, test, or observable result that shows the work is correct, independent of my opinion or the agent's.
-2. **A rewritten prompt.** It keeps my goal, deliverable, constraints, and scope. It adds depth through better sources, methods, and checks, not through more tasks.
-3. **A stop.** It does not run the rewritten prompt. The work starts only when I ask for it.
+   - the evidence, test, or observable result that shows the work is correct, independent of the user's opinion or the agent's.
+2. **A rewritten prompt.** It keeps the goal, deliverable, constraints, and scope. It adds depth through better sources, methods, and checks, not through more tasks.
+3. **A stop.** It does not run the rewritten prompt. The work starts only after a separate request.
 
 ### Who does what
 
 **Each part has one job.**
 
-- **Lead session:** covers one project group, office or personal. It works across many repos and folders in that group's folder. It keeps a brief (the goal and the rules) and a digest, my status report. The digest has four parts: "needs you", "now", "news", and "suggestions".
+- **Lead session:** covers one project group, office or personal. It works across many repos and folders in that group's folder. It keeps a brief (the goal and the rules) and a digest, the status report. The digest has four parts: "needs you", "now", "news", and "suggestions".
 - **Child sessions:** one outcome each, on a model that fits the work.
 - **6 subagents:** explorer, librarian, oracle, designer, fixer, and reviewer. Only 1 subagent of each type runs at a time. The reviewer cannot edit files.
 - **74 skills in 8 groups:** the orchestrator can load all 74. Each specialist gets a shorter list. The largest groups are android (26), ui-design (16), and kotlin-footguns (10).
@@ -130,12 +130,12 @@ These are my own working rules for the agents. The repository bundles some of th
 
 ### Four working rules
 
-**These rules keep my part small.**
+**These rules keep the human part of the work small.**
 
-1. **I decide, agents do.** I approve plans and answer at most 3 open questions at a time. The agents decide the rest.
+1. **I decide, agents do.** Plans need my approval, and I answer at most 3 open questions at a time. The agents decide the rest.
 2. **Proof, not claims.** My rule: a result without what ran and what it showed is unfinished work.
 3. **Right tool, right size.** Small changes stay in the lead session. Bigger ones go to a subagent or a child session.
-4. **Safe stops.** After the same failure happens 3 times, work stops with a short report. The report's first line is the exact reply that I must send.
+4. **Safe stops.** After the same failure happens 3 times, work stops with a short report. The report's first line is the exact reply to send.
 
 > **Takeaway:** my job is three things: set the goal (I invoke `/brow` first), approve the plan, and answer the digest.
 

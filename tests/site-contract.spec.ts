@@ -180,6 +180,8 @@ test('vet page is indexable', async ({ page }) => {
 test('desktop keyboard navigation focuses its destination but history does not', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
+  // Wait until the client app is interactive, so Enter activates the link through React instead of a full page load.
+  await page.waitForLoadState('networkidle');
 
   const primaryNavigation = page.getByRole('navigation', { name: 'Primary navigation' });
   const workLink = primaryNavigation.getByRole('link', { name: 'Work' });

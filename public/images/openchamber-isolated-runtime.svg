@@ -19,7 +19,7 @@
 <text data-box="b3" x="88" y="414" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#111111" text-anchor="start">OpenChamber 2.8.2</text>
 <text data-box="b3" x="88" y="440" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">web UI: you chat with agents here</text>
 <rect id="b4" x="72" y="484" width="480" height="72" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
-<text data-box="b4" x="88" y="516" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#111111" text-anchor="start">OpenCode 2.4.3</text>
+<text data-box="b4" x="88" y="516" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#111111" text-anchor="start">OpenCode 2.4.4</text>
 <text data-box="b4" x="88" y="542" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">agent engine, reached at 127.0.0.1</text>
 <polyline points="312,454 312,484" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ar)"/>
 <rect id="b5" x="72" y="586" width="480" height="72" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>

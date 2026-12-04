@@ -2,7 +2,8 @@ name: Fly PR Preview
 
 on:
   pull_request:
-    types: [opened, reopened, synchronize]
+    # On closed, the action destroys the preview app with the same name.
+    types: [opened, reopened, synchronize, closed]
 
 env:
   FLY_REGION: sin

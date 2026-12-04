@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="640" height="1466" viewBox="0 0 640 1466">
 <title id="t">How the running software connects</title>
-<desc id="d">My browser reaches OpenChamber in a locked-down Docker container through a Cloudflare tunnel or the local network. OpenChamber connects to OpenCode, which runs the agents. The agents use the toolchain, AI models, and work services, and reach phones on the host USB. Work and settings are stored outside the container.</desc>
+<desc id="d">My client devices, a laptop browser and a smartphone, connect over a VPN to OpenChamber. OpenChamber runs in a locked-down Docker container on my home PC. OpenChamber connects to OpenCode, which runs the agents. The agents use the toolchain, AI models, and work services, and reach test phones on the host USB. Work and settings are stored outside the container.</desc>
 <defs>
 <marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
 <marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e11d48"/></marker>
@@ -9,9 +9,9 @@
 <text data-box="bg" x="24" y="48" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#111111" text-anchor="start">How the running software connects</text>
 <rect id="b1" x="356" y="76" width="260" height="72" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
 <text data-box="b1" x="372" y="108" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#111111" text-anchor="start">You</text>
-<text data-box="b1" x="372" y="134" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">your browser</text>
+<text data-box="b1" x="372" y="134" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">laptop · smartphone</text>
 <rect id="b2" x="24" y="158" width="470" height="60" fill="none" stroke="none"/>
-<text data-box="b2" x="488" y="180" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="end">Cloudflare tunnel or local network</text>
+<text data-box="b2" x="488" y="180" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="end">VPN to the home PC</text>
 <text data-box="b2" x="488" y="202" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="end">port 3000 · UI password</text>
 <polyline points="500,148 500,382" fill="none" stroke="#e11d48" stroke-width="1.5" marker-end="url(#arr)"/>
 <rect id="bnd" x="24" y="238" width="592" height="590" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="8 6"/>
@@ -51,7 +51,7 @@
 <rect id="b10" x="24" y="1140" width="592" height="302" fill="none" stroke="#e5e5e5" stroke-width="1.5"/>
 <text data-box="b10" x="72" y="1172" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#111111" text-anchor="start">Host machine</text>
 <rect id="b11" x="72" y="1190" width="528" height="94" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
-<text data-box="b11" x="88" y="1222" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#111111" text-anchor="start">Phones on host USB</text>
+<text data-box="b11" x="88" y="1222" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#111111" text-anchor="start">Test phones on host USB</text>
 <text data-box="b11" x="88" y="1248" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">Android via host ADB server</text>
 <text data-box="b11" x="88" y="1270" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">iPhone via usbmuxd relay</text>
 <rect id="b12" x="72" y="1304" width="528" height="94" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>

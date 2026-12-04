@@ -15,6 +15,7 @@ My AI coding agents run in one locked-down Docker container. A lead session is t
 ## TL;DR
 
 - **Where it runs:** one Docker container runs OpenChamber (the web UI) and OpenCode (the agent engine). The container has a read-only root file system and no Linux capabilities. Its default limits are 12 CPUs, 20 GB of RAM, and 1,024 processes.
+- **How I reach it:** I host the container on my home PC. My laptop (in a browser) and my smartphone connect to it over a VPN.
 - **How the work flows:** a lead session is the agent that plans and checks the work. It hands off outcomes to child sessions, which are separate agent chats. Each child session uses subagents (6 specialist agents), skills (74 instruction packs), and the toolchain in the image.
 - **Project groups:** my only split is two project groups: full-time office projects and personal projects. Each lead session that I start runs in the folder of one group and works across many repos and folders there.
 - **The rule that holds it together:** every result comes back with proof: what ran, and what it showed.
@@ -31,19 +32,19 @@ My AI coding agents run in one locked-down Docker container. A lead session is t
 
 **All agent work happens inside one container. Everything that must survive a rebuild lives outside the image.**
 
-[![Runtime diagram. A browser reaches OpenChamber in a locked-down Docker container. Inside, OpenChamber connects to OpenCode, which runs the agents and their toolchain; outside are AI models, work services, phones, and storage.](/images/openchamber-isolated-runtime.svg)](/images/openchamber-isolated-runtime.svg)
+[![Runtime diagram. Client devices, a laptop browser and a smartphone, connect over a VPN to OpenChamber. OpenChamber runs in a locked-down Docker container on the home PC. Inside, OpenChamber connects to OpenCode, which runs the agents and their toolchain; outside are AI models, work services, test phones on the host USB, and storage.](/images/openchamber-isolated-runtime.svg)](/images/openchamber-isolated-runtime.svg)
 
 *Tap a diagram to open it at full size.*
 
 ### One request, step by step
 
-**A message goes from the browser to the agents, and the work comes back to folders on the host.**
+**A message goes from a client device to the agents, and the work comes back to folders on the host.**
 
-1. The browser reaches OpenChamber through a Cloudflare tunnel or the local network. OpenChamber listens on port 3000 and asks for a password.
+1. I host the container on my home PC (the host). My client devices, a laptop with a browser and a smartphone, reach OpenChamber on port 3000 over a VPN. OpenChamber asks for a password.
 2. OpenChamber is configured to reach OpenCode in the same container at `127.0.0.1`.
 3. OpenCode runs the agents. The agents call AI models outside the container. The default preset uses Claude through the Claude Agent provider and OpenCode Go.
 4. The agents use the toolchain in the image: Android SDK and CLI, Java 25, Chromium with Playwright, Maestro, `gh`, and `uv`.
-5. For Android phones, the agents use the host's ADB (Android Debug Bridge) server.
+5. For Android test phones on the host USB, the agents use the host's ADB (Android Debug Bridge) server.
 6. For iPhones, the agents use a usbmuxd relay socket from the host. usbmuxd is the iPhone USB connection service.
 7. The work lands in folders on the host: `workspace`, `config`, `data`, and `cache`.
 
@@ -159,5 +160,6 @@ These are my own working rules for the agents. The repository bundles some of th
 - **Model names move.** The Claude model IDs are Claude Code aliases. They move to a newer model when Claude Code updates.
 - **Builds change over time.** The image pins OpenCode and OpenChamber to exact versions. Most other tools install their latest release on each build.
 - **GPU access is optional.** It is off by default.
+- **Cloudflare tunnel.** The repository has `openchamber.service.example`, a systemd user service that starts the container and a Cloudflare tunnel. I use a VPN instead of a tunnel.
 - **Docker Sandboxes.** The repository also has a Docker Sandboxes (microVM) setup. No step of it has run on a real `sbx` host yet.
 - **Versions in this post:** OpenChamber 2.8.2 and OpenCode 2.4.3.

@@ -1,10 +1,10 @@
 +++
 date = 2026-12-04T09:00:00
-description = "Two diagrams of my AI coding setup: how one locked-down Docker container runs the agents, and how a lead session hands off work to child sessions and subagents."
+description = "How I run OpenCode AI coding agents in one locked-down Docker container, with OpenChamber lead sessions and the oh-my-opencode-slim (OMO-Slim) plugin."
 draft = false
 slug = "isolated-openchamber-in-two-diagrams"
 tags = ["ai", "agentic-coding", "opencode", "openchamber", "docker", "workflow"]
-title = "Isolated OpenChamber in Two Diagrams: Where My AI Agents Run and How I Work with Them"
+title = "How I Run OpenCode Agents in Docker with OpenChamber and OMO-Slim"
 layout = "layouts/blog.tsx"
 +++
 
@@ -189,4 +189,4 @@ These are my own working rules for the agents. The repository bundles some of th
 - **Cloudflare tunnel.** The repository has `openchamber.service.example`, a systemd user service that starts the container and a Cloudflare tunnel. I use a VPN instead of a tunnel.
 - **Docker Sandboxes.** The repository also has a Docker Sandboxes (microVM) setup. No step of it has run on a real `sbx` host yet.
 - **The librarian.** The preset also has a librarian entry. OMO-Slim 3 merged the librarian into the explorer, and the explorer's own settings take priority.
-- **Versions in this post:** OpenChamber 2.8.2 and OpenCode 2.4.3.
+- **Versions in this post:** OpenChamber 2.8.2 and OpenCode 2.4.4.

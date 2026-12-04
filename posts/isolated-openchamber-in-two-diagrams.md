@@ -8,15 +8,17 @@ title = "Isolated OpenChamber in Two Diagrams: Where My AI Agents Run and How I 
 layout = "layouts/blog.tsx"
 +++
 
-*Reading time: about 8 minutes.*
+*Reading time: about 10 minutes.*
 
-My AI coding agents run in one locked-down Docker container. A lead session is the only agent I talk to, and it works across many repos.
+My AI coding agents run in one locked-down Docker container. My setup is heavily influenced by [oh-my-opencode-slim](https://github.com/alvinunreal/oh-my-opencode-slim) (OMO-Slim), a plugin for OpenCode. A lead session is the only agent I talk to, and it works across many repos. The lead session is an OpenChamber feature, not an OpenCode feature.
 
 ## TL;DR
 
 - **Where it runs:** one Docker container runs OpenChamber (the web UI) and OpenCode (the agent engine). The container has a read-only root file system and no Linux capabilities. Its default limits are 12 CPUs, 20 GB of RAM, and 1,024 processes.
 - **How I reach it:** I host the container on my home PC. My laptop (in a browser) and my smartphone connect to it over a VPN.
-- **How the work flows:** a lead session is the agent that plans and checks the work. It hands off outcomes to child sessions, which are separate agent chats. Each child session uses subagents (6 specialist agents), skills (74 instruction packs), and the toolchain in the image.
+- **Where the parts come from:** the [OMO-Slim plugin](https://github.com/alvinunreal/oh-my-opencode-slim) adds the orchestrator, the specialist subagents, and the model presets. OpenChamber adds the lead session. OpenCode runs the sessions, the subagents, the skills, and the MCP services.
+- **How the work flows:** a lead session is the agent that plans and checks the work. It hands off outcomes to child sessions, which are separate agent chats. Each child session uses subagents (5 specialist agents: 4 from OMO-Slim and 1 of my own), skills (74 instruction packs), and the toolchain in the image.
+- **Without OMO-Slim:** the lead session keeps its brief and digest. The agents change to OpenCode's built-in agents, and the presets go away.
 - **Project groups:** my only split is two project groups: full-time office projects and personal projects. Each lead session that I start runs in the folder of one group and works across many repos and folders there.
 - **The rule that holds it together:** every result comes back with proof: what ran, and what it showed.
 - **The code:** [openchamber-isolated on GitHub](https://github.com/syamsudotdev/openchamber-isolated).
@@ -26,7 +28,7 @@ My AI coding agents run in one locked-down Docker container. A lead session is t
 **Each diagram answers one question.** You can read them in any order.
 
 1. **Diagram 1, the runtime:** what connects to what?
-2. **Diagram 2, the workflow:** who decides, and who does the work?
+2. **Diagram 2, the workflow:** who decides, who does the work, and what changes without OMO-Slim?
 
 ## Diagram 1: how the running software connects
 
@@ -42,7 +44,7 @@ My AI coding agents run in one locked-down Docker container. A lead session is t
 
 1. I host the container on my home PC (the host). My client devices, a laptop with a browser and a smartphone, reach OpenChamber on port 3000 over a VPN. OpenChamber asks for a password.
 2. OpenChamber is configured to reach OpenCode in the same container at `127.0.0.1`.
-3. OpenCode runs the agents. The agents call AI models outside the container. The default preset uses Claude through the Claude Agent provider and OpenCode Go.
+3. OpenCode runs the agents. The agents call AI models outside the container. The default OMO-Slim preset in the repository uses Claude through the Claude Agent provider and OpenCode Go.
 4. The agents use the toolchain in the image: Android SDK and CLI, Java 25, Chromium with Playwright, Maestro, `gh`, and `uv`.
 5. For Android test phones on the host USB, the agents use the host's ADB (Android Debug Bridge) server.
 6. For iPhones, the agents use a usbmuxd relay socket from the host. usbmuxd is the iPhone USB connection service.
@@ -79,7 +81,20 @@ The container uses the host network. The limits do not make a network service pr
 
 These are my own working rules for the agents. The repository bundles some of them as agent instructions, and the agents can still break them.
 
-[![Workflow diagram. A lead session gets a goal and approvals from me and returns a digest. The lead session hands off outcomes to child sessions, where an orchestrator uses six subagents, skills, the toolchain, and MCP services.](/images/openchamber-isolated-workflow.svg)](/images/openchamber-isolated-workflow.svg)
+[![Workflow diagram in two panels. In both panels, I give a lead session the goal and approvals, and it returns a digest. The lead session is an OpenChamber feature and hands off outcomes to child sessions. Left, with OMO-Slim: the OMO-Slim orchestrator uses four OMO-Slim subagents and my reviewer, with OMO-Slim presets. Right, without OMO-Slim: OpenCode's Build agent uses OpenCode's built-in General and Explore subagents and my reviewer, with no presets. Both panels keep skills, the toolchain, and the MCP services from the OpenCode configuration.](/images/openchamber-isolated-workflow.svg)](/images/openchamber-isolated-workflow.svg)
+
+*Left: with OMO-Slim. Right: without OMO-Slim. The lead session keeps its brief and digest in both panels.*
+
+### Who owns which part
+
+**Three projects make the setup. My own rules sit on top.**
+
+| Part | Owner |
+| --- | --- |
+| Lead session, its brief and digest, child sessions that it starts | OpenChamber |
+| Orchestrator, explorer, oracle, designer, fixer, model presets, the context7 and gh_grep MCP services | OMO-Slim |
+| Sessions, the subagent mechanism, the Build agent, the General and Explore subagents, skills, the MCP configuration | OpenCode |
+| Reviewer agent, the `/brow` skill, the working rules, the toolchain in the image | Me |
 
 ### The loop, step by step
 
@@ -109,25 +124,36 @@ These are my own working rules for the agents. The repository bundles some of th
 
 **Each part has one job.**
 
-- **Lead session:** covers one project group, office or personal. It works across many repos and folders in that group's folder. It keeps a brief (the goal and the rules) and a digest, the status report. The digest has four parts: "needs you", "now", "news", and "suggestions".
-- **Child sessions:** one outcome each, on a model that fits the work.
-- **6 subagents:** explorer, librarian, oracle, designer, fixer, and reviewer. Only 1 subagent of each type runs at a time. The reviewer cannot edit files.
-- **74 skills in 8 groups:** the orchestrator can load all 74. Each specialist gets a shorter list. The largest groups are android (26), ui-design (16), and kotlin-footguns (10).
+- **Lead session (OpenChamber):** covers one project group, office or personal. It works across many repos and folders in that group's folder. It keeps a brief (the goal and the rules) and a digest, the status report. The digest has four parts: "needs you", "now", "news", and "suggestions".
+- **Child sessions (OpenChamber starts them, OpenCode runs them):** one outcome each, on a model that fits the work.
+- **5 subagents:** explorer, oracle, designer, and fixer come from OMO-Slim. The reviewer is my own OpenCode agent, and it cannot edit files. My rule: only 1 subagent of each type runs at a time.
+- **74 skills in 8 groups:** OpenCode loads the skills. The OMO-Slim preset gives each agent its list: the orchestrator can load all 74, and each specialist gets a shorter list. The largest groups are android (26), ui-design (16), and kotlin-footguns (10).
 - **Toolchain:** Android SDK and the `android` CLI, Maestro, Chromium, Playwright, gitleaks, actionlint, `gh`, sops, cosign, `uv`, `rtk`, and `fff`.
-- **MCP services** (Model Context Protocol, a standard way to connect an agent to a tool or service): `fff`, Atlassian, and Figma. The librarian also uses context7 and gh_grep.
+- **MCP services** (Model Context Protocol, a standard way to connect an agent to a tool or service): the OpenCode configuration adds `fff`, Atlassian, and Figma. OMO-Slim adds context7 and gh_grep. My preset gives gh_grep to the orchestrator only.
 
 ### Which model does which job
 
-**The default preset uses Claude Opus for the orchestrator, the oracle, and the designer.**
+**The default OMO-Slim preset uses Claude Opus for the orchestrator, the oracle, and the designer.** Presets are an OMO-Slim feature.
 
 | Agent | Model | Effort |
 | --- | --- | --- |
 | orchestrator | Claude Opus | high |
 | oracle | Claude Opus | xhigh |
 | designer | Claude Opus | low |
-| librarian | Claude Sonnet | medium |
 | explorer | DeepSeek v4.1 Flash (OpenCode Go) | low |
 | fixer | DeepSeek v4.1 Flash (OpenCode Go) | high |
+
+### Without OMO-Slim
+
+**The lead session keeps its brief and digest. The agents, the presets, and two MCP services change.**
+
+1. **Lead session.** It keeps the brief and the digest, because OpenChamber provides them. With OMO-Slim, the orchestrator runs the lead session. Without OMO-Slim, Build runs it.
+2. **Child sessions.** OpenChamber starts a new session on OpenCode's default agent, Build.
+3. **Subagents.** Build hands off to OpenCode's built-in subagents: General for multi-step work and Explore for read-only search. My reviewer still works, because it is a plain OpenCode agent file.
+4. **Models.** No presets. A subagent uses the model in its agent file, or else the model of its session.
+5. **What stays:** the skills, the toolchain, the MCP services from the OpenCode configuration, and my rules in `AGENTS.md`, which OpenCode loads.
+6. **What goes:** the orchestrator, the four OMO-Slim specialists, the presets, and context7 and gh_grep.
+7. **One more change for my repository.** Its OpenCode configuration disables Build, Plan, General, and Explore. To get this panel, remove the plugin line and these 4 `disabled` entries.
 
 ### Four working rules
 
@@ -162,4 +188,5 @@ These are my own working rules for the agents. The repository bundles some of th
 - **GPU access is optional.** It is off by default.
 - **Cloudflare tunnel.** The repository has `openchamber.service.example`, a systemd user service that starts the container and a Cloudflare tunnel. I use a VPN instead of a tunnel.
 - **Docker Sandboxes.** The repository also has a Docker Sandboxes (microVM) setup. No step of it has run on a real `sbx` host yet.
+- **The librarian.** The preset also has a librarian entry. OMO-Slim 3 merged the librarian into the explorer, and the explorer's own settings take priority.
 - **Versions in this post:** OpenChamber 2.8.2 and OpenCode 2.4.3.

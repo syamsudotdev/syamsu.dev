@@ -131,6 +131,21 @@ function PostComponent() {
                     {children}
                   </p>
                 ),
+                ul: ({ children }) => (
+                  <ul className="list-disc pl-5 mb-6 marker:text-pencil [li>&]:mt-2 [li>&]:mb-0">
+                    {children}
+                  </ul>
+                ),
+                ol: ({ children, start }) => (
+                  <ol start={start} className="list-decimal pl-6 mb-6 marker:text-pencil [li>&]:mt-2 [li>&]:mb-0">
+                    {children}
+                  </ol>
+                ),
+                li: ({ children }) => (
+                  <li className="font-body text-body text-ink/80 pl-1 mb-2 last:mb-0 [&>p]:mb-2 [&>p:last-child]:mb-0">
+                    {children}
+                  </li>
+                ),
                 blockquote: ({ children }) => (
                   <blockquote className="border-l-2 border-redline pl-6 py-4 my-8 italic text-pencil">
                     {children}

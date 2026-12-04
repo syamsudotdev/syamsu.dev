@@ -112,7 +112,7 @@ function ErrorBoundary({ error }: ErrorComponentProps) {
         <HeadContent />
       </head>
       <body>
-        <div>An error occurred: {error.message}</div>
+        <div>An error occurred: {error instanceof Error ? error.message : String(error)}</div>
         <Scripts />
       </body>
     </html>

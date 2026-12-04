@@ -1,6 +1,6 @@
 +++
 date = 2025-01-18T07:11:17
-description = ""
+description = "My cafe latte blends after a year of espresso tests: 30% fruity Aceh Gayo with 70% Mandhailing or Kintamani, plus tasting notes for five bean origins."
 draft = false
 slug = "finding-the-right-coffee-blend-for-my-cafe-latte"
 tags = ["scratchpad"]

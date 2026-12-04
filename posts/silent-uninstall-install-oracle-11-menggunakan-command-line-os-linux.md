@@ -1,7 +1,7 @@
 +++
 categories = ["administrator", "database", "sysadmin"]
 date = 2018-02-12T05:00:52
-description = ""
+description = "Cara uninstall Oracle Database 11g R2 dengan deinstall, install ulang secara silent lewat runInstaller, lalu membuat database dengan dbca di Linux."
 draft = false
 slug = "silent-uninstall-install-oracle-11-menggunakan-command-line-os-linux"
 tags = ["administrator", "database", "sysadmin"]

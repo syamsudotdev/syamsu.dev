@@ -1,6 +1,6 @@
 +++
 date = 2025-01-03T07:11:17
-description = ""
+description = "My React SSR hydration errors behind Cloudflare came from Scrape Shield, Cloudflare Fonts, and RocketLoader changing the HTML. A diff of both renders found it."
 draft = false
 slug = "cloudflare-anti-scraping-may-break-your-react-ssr"
 tags = ["reactjs", "programming", "cloudflare", "debugging"]

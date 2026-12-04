@@ -1,6 +1,6 @@
 +++
 date = 2024-12-27T07:11:17
-description = ""
+description = "How I use Playwright screenshots with a clip area to generate 600x300 Open Graph images for every blog post, with no manual cropping."
 draft = false
 slug = "leveraging-playwright-to-generate-open-graph-image"
 tags = ["web", "programming", "javascript"]

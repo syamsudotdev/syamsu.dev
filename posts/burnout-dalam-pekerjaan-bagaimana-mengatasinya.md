@@ -1,6 +1,6 @@
 +++
 date = 2017-11-17T14:47:46
-description = ""
+description = "Pengertian burnout dalam pekerjaan menurut Merriam Webster dan cara mengatasinya: menjauh sejenak dari penyebab lelah dan kumpulkan lagi energi mental."
 slug = "burnout-dalam-pekerjaan-bagaimana-mengatasinya"
 tags = ["scratchpad"]
 title = "Burnout dalam Pekerjaan, Bagaimana Mengatasinya ?"

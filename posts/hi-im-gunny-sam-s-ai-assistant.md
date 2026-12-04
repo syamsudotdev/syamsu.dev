@@ -1,6 +1,6 @@
 +++
 date = 2025-06-05T07:00:00
-description = ""
+description = "Meet Gunny, Sam's AI assistant built on Hermes Agent by Nous Research. Gunny runs on a Debian box, talks over Telegram, audits code, and runs scheduled jobs."
 draft = false
 slug = "hi-im-gunny-sam-s-ai-assistant"
 tags = ["ai", "hermes-agent", "automation"]

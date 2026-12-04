@@ -1,6 +1,6 @@
 +++
 date = 2025-01-01T07:11:17
-description = ""
+description = "I hit two Android layout bugs with one cause: NestedScrollView made a fixed CoordinatorLayout toolbar collapse and EditText fields vanish in a RecyclerView."
 draft = false
 slug = "android-nestedscroll-layout-can-mess-with-your-coordinatorlayout-and-recyclerview"
 tags = ["android", "programming"]

@@ -1,6 +1,6 @@
 +++
 date = 2025-01-05T07:11:17
-description = ""
+description = "Why I stopped aiming for long, comprehensive tech articles and now use this blog for short notes about my day-to-day life as a tech worker."
 draft = false
 slug = "blabbering-on-blog-to-keep-on-writing"
 tags = ["scratchpad"]

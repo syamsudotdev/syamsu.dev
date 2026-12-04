@@ -229,9 +229,10 @@ test('home and post detail expose complete Open Graph URLs and types', async ({ 
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `https://syamsu.dev${postPath}`);
 });
 
-// Expected values: the front-matter description of
-// posts/isolated-openchamber-in-two-diagrams.md, and the first-paragraph
-// excerpt that commit 7b989cc rendered for a post with an empty description.
+// Expected values: the front-matter descriptions of
+// posts/isolated-openchamber-in-two-diagrams.md and
+// posts/why-traditional-journaling-failed-me.md. Every post now has a
+// description, so tests/post-excerpt.spec.ts covers the excerpt fallback.
 const postDescriptions = [
   {
     path: '/posts/isolated-openchamber-in-two-diagrams',
@@ -241,12 +242,12 @@ const postDescriptions = [
   {
     path: '/posts/why-traditional-journaling-failed-me',
     description:
-      "Here's what journaling looks like for me: open app, write two sentences, brain wanders, phone goes down, session over. Repeat until I give up.  I've tried it many times. I need it, too, my physician w",
+      "Blank-page journaling kept failing me. So I built a journal skill from Matt Pocock's grilling skill. It asks one question per turn, so I can log my days.",
   },
 ];
 
 for (const { path, description } of postDescriptions) {
-  test(`post ${path} meta descriptions use front matter or the excerpt`, async ({ page }) => {
+  test(`post ${path} meta descriptions use front matter`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', description);
     await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', description);

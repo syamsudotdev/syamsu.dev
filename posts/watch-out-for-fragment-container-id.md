@@ -1,6 +1,6 @@
 +++
 date = 2024-12-31T07:11:17
-description = ""
+description = "My new Android fragment did not show because two views in the activity had the same ID. Layout Inspector found the duplicate view ID I attached it to."
 draft = false
 slug = "watch-out-for-duplicate-view-id-to-attach-android-fragment"
 tags = ["android", "programming"]

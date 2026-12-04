@@ -1,6 +1,6 @@
 +++
 date = 2025-01-04T07:11:17
-description = ""
+description = "The source code of this static site generator (SSG) blog is on GitHub. It is a static site built with React.js, react-router, and remark."
 draft = false
 slug = "this-ssg-blog-is-available-on-github"
 tags = ["reactjs", "programming"]

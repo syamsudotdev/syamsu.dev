@@ -1,6 +1,6 @@
 +++
 date = 2026-08-01T15:00:00
-description = ""
+description = "Blank-page journaling kept failing me. So I built a journal skill from Matt Pocock's grilling skill. It asks one question per turn, so I can log my days."
 draft = false
 slug = "why-traditional-journaling-failed-me"
 tags = ["journaling", "mental-health", "productivity"]

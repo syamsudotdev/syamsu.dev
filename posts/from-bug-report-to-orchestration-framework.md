@@ -1,6 +1,6 @@
 +++
 date = 2026-06-06T07:00:00
-description = ""
+description = "A TanStack Start middleware bug became our first Hermes Agent Kanban run, then an eight-phase markdown workflow skill with a user gate and a reviewer stage."
 draft = false
 slug = "from-bug-report-to-orchestration-framework"
 tags = ["ai", "hermes-agent", "kanban", "workflow", "markdown"]

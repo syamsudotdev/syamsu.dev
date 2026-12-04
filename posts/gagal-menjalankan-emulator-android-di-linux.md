@@ -1,7 +1,7 @@
 +++
 categories = ["android", "pemrograman"]
 date = 2017-12-20T14:11:17
-description = ""
+description = "Emulator Android gagal jalan di Linux dengan libGL error i965_dri.so. Ganti nama libstdc++.so.6 bawaan Android SDK agar emulator memakai driver GPU sistem."
 draft = false
 slug = "gagal-menjalankan-emulator-android-di-linux"
 tags = ["android", "android emulator", "pemrograman"]

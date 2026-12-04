@@ -1,6 +1,6 @@
 +++
 date = 2025-01-05T21:11:17
-description = ""
+description = "A Fastlane lane that fetches the latest Google Play version code with google_play_track_version_codes, adds one, and writes the new versionCode to Gradle."
 draft = false
 slug = "automatically-increment-android-app-version-code-with-fastlane"
 tags = ["android", "programming", "fastlane", "automation"]

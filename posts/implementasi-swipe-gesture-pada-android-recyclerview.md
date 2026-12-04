@@ -1,7 +1,7 @@
 +++
 categories = ["android", "pemrograman"]
 date = 2018-03-16T08:55:03
-description = ""
+description = "Cara membuat swipe gesture pada item Android RecyclerView dengan ItemTouchHelper.SimpleCallback: aksi hapus di onSwiped(), background dan ikon di onChildDraw()."
 draft = false
 slug = "implementasi-swipe-gesture-pada-android-recyclerview"
 tags = ["android", "itemtouchhelper", "pemrograman", "recyclerview", "swipe"]

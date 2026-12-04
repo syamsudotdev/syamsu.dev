@@ -8,6 +8,8 @@
 @import '@fontsource/space-mono/700.css';
 @import '@fontsource/caveat/400.css';
 
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
 @theme {
   --color-paper: #ffffff;
   --color-ink: #111111;
@@ -19,7 +21,7 @@
 
   --font-display: 'Instrument Serif', Georgia, serif;
   --font-heading: 'Instrument Serif', Georgia, serif;
-  --font-body: 'Newsreader', Georgia, serif;
+  --font-body: 'Newsreader Variable', Georgia, serif;
   --font-mono: 'Space Mono', monospace;
   --font-annotation: 'Caveat', cursive;
 
@@ -35,8 +37,8 @@
   --text-heading--line-height: 1.2;
   --text-heading--letter-spacing: -0.01em;
   --text-heading--font-weight: 400;
-  --text-body: 1.0625rem;
-  --text-body--line-height: 1.75;
+  --text-body: calc(20rem / 17);
+  --text-body--line-height: 1.6;
   --text-body--font-weight: 400;
   --text-ui: 0.8125rem;
   --text-ui--line-height: 1.4;
@@ -48,6 +50,21 @@
 
   --container-prose: 640px;
   --container-content: 1080px;
+}
+
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-paper: #141414;
+  --color-ink: #ececec;
+  --color-pencil: #a3a3a3;
+  --color-redline: #fb7185;
+  --color-redline-wash: #2a1218;
+  --color-rule: #2e2e2e;
+  --color-bleed: #1e1e1e;
 }
 
 /*
@@ -187,7 +204,7 @@
   }
 
   ::selection {
-    @apply bg-redline text-white;
+    @apply bg-redline text-white dark:text-paper;
   }
 
   a:focus-visible,

@@ -127,7 +127,7 @@ function PostComponent() {
                   </a>
                 ),
                 p: ({ children }) => (
-                  <p className="font-body text-ink/80 leading-[1.75] mb-6 has-[img]:mb-0">
+                  <p className="font-body text-body text-ink/80 mb-6 has-[img]:mb-0">
                     {children}
                   </p>
                 ),

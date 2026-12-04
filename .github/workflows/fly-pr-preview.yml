@@ -34,7 +34,7 @@ jobs:
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
         with:
-          # ponytail: Fly app names must be DNS-safe, so replace dot in repo name.
-          name: pr-${{ github.event.number }}-${{ replace(github.event.repository.name, '.', '-') }}
+          # Fly app names must be DNS-safe. Expressions have no replace(), so hardcode the repo name.
+          name: pr-${{ github.event.number }}-syamsu-dev
           region: ${{ env.FLY_REGION }}
           org: ${{ env.FLY_ORG }}

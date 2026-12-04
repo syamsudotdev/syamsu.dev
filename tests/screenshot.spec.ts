@@ -1,7 +1,8 @@
 import { test } from '@playwright/test';
 import fs from 'node:fs';
 
-const baseScreenshotDir = 'playwright/screenshots';
+// Separate from og-images.spec.ts, which writes the same file names to playwright/screenshots.
+const baseScreenshotDir = 'playwright/page-screenshots';
 
 test('screenshot homepage', async ({ page }) => {
   await page.goto('/');

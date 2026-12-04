@@ -229,6 +229,31 @@ test('home and post detail expose complete Open Graph URLs and types', async ({ 
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `https://syamsu.dev${postPath}`);
 });
 
+// Expected values: the front-matter description of
+// posts/isolated-openchamber-in-two-diagrams.md, and the first-paragraph
+// excerpt that commit 7b989cc rendered for a post with an empty description.
+const postDescriptions = [
+  {
+    path: '/posts/isolated-openchamber-in-two-diagrams',
+    description:
+      'How I run OpenCode AI coding agents in one locked-down Docker container, with OpenChamber lead sessions and the oh-my-opencode-slim (OMO-Slim) plugin.',
+  },
+  {
+    path: '/posts/why-traditional-journaling-failed-me',
+    description:
+      "I've tried it many times. I need it, too, my physician wants day-to-day data on how I'm doing. But every method assumes I can sit with a blank page and produce coherent paragraphs. I can't.  The probl",
+  },
+];
+
+for (const { path, description } of postDescriptions) {
+  test(`post ${path} meta descriptions use front matter or the excerpt`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', description);
+    await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', description);
+    await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute('content', description);
+  });
+}
+
 test('page head forwards an explicit Open Graph type', () => {
   const head = buildPageHead({
     title: 'Article',

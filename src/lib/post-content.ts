@@ -34,6 +34,14 @@ export const getPostContent = createServerFn({ method: 'GET' })
         ?.trim()
         ?.substring(0, 10) || '';
 
+    const descriptionLine = content
+      .split('\n')
+      .find(line => line.startsWith('description = '));
+    const description: string = JSON.parse(
+      descriptionLine?.substring(descriptionLine.indexOf('= ') + 1)?.trim() ||
+        '""',
+    );
+
     const strippedMarkdown = await remark()
       .use(stripMarkdown)
       .process(content.substring(content.lastIndexOf('+++') + 3));
@@ -49,7 +57,7 @@ export const getPostContent = createServerFn({ method: 'GET' })
     const post = content.replace('<!--more-->', '');
     return {
       title: title || '',
-      short,
+      description: description.trim() || short,
       post,
       tags,
       date: dateString,

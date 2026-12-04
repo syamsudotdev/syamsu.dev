@@ -10,7 +10,7 @@ export const Route = createFileRoute('/posts/$slug')({
     params,
   }): Promise<{
     title: string;
-    short: string;
+    description: string;
     post: string;
     tags: string[];
     date: string;
@@ -24,11 +24,11 @@ export const Route = createFileRoute('/posts/$slug')({
         { title: `${loaderData.title} — syamsu.dev` },
         {
           name: 'description',
-          content: loaderData.short,
+          content: loaderData.description,
         },
         ...buildOpenGraphTwitterMeta({
           title: `${loaderData.title} — syamsu.dev`,
-          description: loaderData.short,
+          description: loaderData.description,
           path: `/posts/${params.slug}`,
           imagePath: `${params.slug}.jpeg`,
           type: 'article',
@@ -42,7 +42,7 @@ export const Route = createFileRoute('/posts/$slug')({
 function PostComponent() {
   const loaderData = Route.useLoaderData() as {
     title: string;
-    short: string;
+    description: string;
     post: string;
     tags: string[];
     date: string;

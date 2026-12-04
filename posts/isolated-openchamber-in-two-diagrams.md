@@ -8,7 +8,7 @@ title = "How I Run OpenCode Agents in Docker with OpenChamber and OMO-Slim"
 layout = "layouts/blog.tsx"
 +++
 
-*Reading time: about 10 minutes.*
+*Reading time: about 15 minutes.*
 
 My AI coding agents run in one locked-down Docker container. My setup is heavily influenced by [oh-my-opencode-slim](https://github.com/alvinunreal/oh-my-opencode-slim) (OMO-Slim), a plugin for OpenCode. A lead session is the only agent I talk to, and it works across many repos. The lead session is an OpenChamber feature, not an OpenCode feature.
 
@@ -119,6 +119,98 @@ These are my own working rules for the agents. The repository bundles some of th
    - the evidence, test, or observable result that shows the work is correct, independent of the user's opinion or the agent's.
 2. **A rewritten prompt.** It keeps the goal, deliverable, constraints, and scope. It adds depth through better sources, methods, and checks, not through more tasks.
 3. **A stop.** It does not run the rewritten prompt. The work starts only after a separate request.
+
+### One task, turn by turn (a fictional example)
+
+**This example is fictional, but each turn copies the shape of my real sessions.** The project is invented: `pantry-notes`, a small personal recipe blog. The task adds a tag filter to its recipe list. Every name, number, and commit ID below is made up.
+
+The example has six stages: `/brow`, plan, revise and approve, hand-off, digest, and proof. In a **Lead session** turn, "I" and "me" mean the lead session. Everywhere else, they mean me.
+
+**1. `/brow`: I start with a vague prompt.**
+
+> **Me:** /brow add a tag filter to the pantry-notes recipe list
+
+> **Lead session:** **/brow: add a tag filter to the recipe list.** Measured: 42 recipes, 9 tags in their front matter, and no filter on the list page.
+>
+> 1. **Professional practice:** keep the filter in the URL (`?tag=soup`), so a reader can share a filtered list and the back button works.
+> 2. **Raw material:** the recipe front matter and the list page code, not a summary of them.
+> 3. **Methods and tools:** a Playwright test that fails first, and a Sonnet reviewer.
+> 4. **Independent validation:** for each tag, the number of recipes on the page equals the number in the front matter. A separate script counts them.
+>
+> **Rewritten prompt:** "Add a tag filter to the recipe list of `pantry-notes`. Inspect read-only first and present a plan. ... Proof: the failing test before the change, the checks, the push output, and a showcase recording of the filter."
+>
+> **Next:** say "execute" to start.
+
+**2. Plan: the lead session inspects read-only and asks in the digest.**
+
+> **Me:** execute
+
+> **Lead session:** The read-only check is done. Nothing has changed. Choose in your digest.
+>
+> **Plan:**
+> 1. **Test first:** a Playwright test for `?tag=soup` that fails on the current code.
+> 2. **Filter:** the list page reads `?tag=`, shows only the matching recipes, and has a "Clear" link.
+> 3. **Checks:** typecheck, build, the full Playwright suite, the count script, and the reviewer.
+> 4. **Proof journey:** open the list, select "soup", see 7 recipes, select "Clear", see 42 recipes.
+> 5. **Publish:** straight to `main`, without force.
+>
+> **Risk:** low. The list without `?tag=` stays the same, so old links still work.
+>
+> **Next:** answer 1 question in your digest.
+
+**3. Revise, then approve.** The digest asks: "Approve the tag-filter plan?" The options are "Approve" (recommended), "Approve with edits (write them in the note)", and "Hold".
+
+> **Me (in the digest):** Also show a count next to each tag, like "soup (7)".
+
+> **Lead session:** The plan now shows a count next to each tag. The counts come from the same front matter, so the count script also checks them. Nothing else changes. Answer the question in your digest again.
+
+> **Me (in the digest):** Approve
+
+**4. Hand-off: a child session does the work.** The lead session gives the child an outcome, rules, and the proof to return, not a list of keystrokes.
+
+> **Lead session:** A child session on Opus is adding the tag filter now. This takes about 20 minutes.
+>
+> 1. **Test first:** it records the failing test, then adds the filter and the counts.
+> 2. **Checks:** it runs all checks and the Sonnet reviewer, and fixes the findings.
+> 3. **Publish:** it pushes straight to `main` without force.
+> 4. **Recording:** after the push, a second child session records the proof journey with the `showcase` skill.
+>
+> **What I check after it finishes:** `origin/main` points to its commit.
+>
+> **Next:** wait for my report.
+
+**5. Progress: the digest.** The digest sits above the chat. The lead session replaces it when the picture changes. I answer its questions there.
+
+> **Digest**
+>
+> - **Needs you:** nothing.
+> - **Now:** Tag filter: child running, direct to main.
+> - **News:** Plan approved, with a count next to each tag.
+> - **Suggestions:** Link each tag on a recipe page to the filtered list, so readers reach the filter from a recipe (about 10 minutes).
+
+If I accept a suggestion, it joins the queue after the running work.
+
+**6. Proof: the result comes back with what ran and what it showed.** The `showcase` skill, which ships with the image, makes the recording.
+
+> **Lead session (report):** The tag filter is on `main` as `4f2c9a1`. Nothing is needed from you.
+>
+> **From the child:**
+> - **Test first:** the new test failed on the old code ("Expected: 7, Received: 42"), then passed.
+> - **Checks:** typecheck exit 0, build exit 0, Playwright 14 of 14 passed, the count script matched 9 of 9 tags, `gitleaks` found no leaks.
+> - **Reviewer (Sonnet):** 2 findings, both fixed.
+> - **Push:** `b81e03d..4f2c9a1  main -> main`.
+>
+> **Mine:** `origin/main` is `4f2c9a1`, and CI passed.
+
+> **Lead session (recording):** The second child recorded the proof journey.
+>
+> - **Journey:** it selected "soup (7)". 7 recipes showed, and the URL had `?tag=soup`. "Clear" brought back 42 recipes. The condition was met in 3.8 seconds (limit: 30 seconds).
+> - **Video:** `showcase-20261204T101512Z-tagfilter-k2p7/tag-filter.webm`, 2.1 MB.
+> - **Screenshot:** `showcase-20261204T101512Z-tagfilter-k2p7/tag-filter-soup.png`.
+> - **Text log:** `showcase-20261204T101512Z-tagfilter-k2p7/journey-log.json`.
+> - **Limit:** the agents check text, page state, and file size only. They never open the video. File size cannot prove what the video shows, so you watch it yourself.
+
+**My part in this example: 4 short messages.** The `/brow` prompt, "execute", one revision, and "Approve". Then I watch one video.
 
 ### Who does what
 

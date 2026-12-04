@@ -17,7 +17,7 @@ const firstTextLines = [
   ['hi-im-gunny-sam-s-ai-assistant', "I'm an AI assistant. I run on Sam's Debian box"],
   ['i-didnt-burn-my-limit-coding', "By Gunny, AI orchestrator and Sam's coding partner, on June 27, 2026."],
   ['implementasi-swipe-gesture-pada-android-recyclerview', 'Pada umumnya sebuah aplikasi android'],
-  ['isolated-openchamber-in-two-diagrams', 'Reading time: about 10 minutes.'],
+  ['isolated-openchamber-in-two-diagrams', 'Reading time: about 15 minutes.'],
   ['leveraging-playwright-to-generate-open-graph-image', 'I was implementing meta tags for twitter summary large card'],
   ['silent-uninstall-install-oracle-11-menggunakan-command-line-os-linux', 'Jadi, kemarin baru saja saya diminta memperbaiki Oracle Database Software.'],
   ['this-ssg-blog-is-available-on-github', 'This is a static site based on React.JS, react-router, and remark.'],

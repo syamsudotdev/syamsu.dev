@@ -9,25 +9,19 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WorkRouteImport } from './routes/work'
-import { Route as R404RouteImport } from './routes/404'
-import { Route as SplatRouteImport } from './routes/$'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as PostsIndexRouteImport } from './routes/posts/index'
-import { Route as ProposalSemaPetCareRouteImport } from './routes/proposal/sema-pet-care'
-import { Route as PostsSlugRouteImport } from './routes/posts/$slug'
-import { Route as ForVetClinicsRouteImport } from './routes/for/vet-clinics'
-import { Route as ForRecruitersRouteImport } from './routes/for/recruiters'
+import { Route as SplatRouteImport } from './routes/$'
+import { Route as R404RouteImport } from './routes/404'
+import { Route as WorkRouteImport } from './routes/work'
 import { Route as ForBusinessesRouteImport } from './routes/for/businesses'
+import { Route as ForRecruitersRouteImport } from './routes/for/recruiters'
+import { Route as ForVetClinicsRouteImport } from './routes/for/vet-clinics'
+import { Route as PostsIndexRouteImport } from './routes/posts/index'
+import { Route as PostsSlugRouteImport } from './routes/posts/$slug'
 
-const WorkRoute = WorkRouteImport.update({
-  id: '/work',
-  path: '/work',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const R404Route = R404RouteImport.update({
-  id: '/404',
-  path: '/404',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SplatRoute = SplatRouteImport.update({
@@ -35,29 +29,19 @@ const SplatRoute = SplatRouteImport.update({
   path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const R404Route = R404RouteImport.update({
+  id: '/404',
+  path: '/404',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PostsIndexRoute = PostsIndexRouteImport.update({
-  id: '/posts/',
-  path: '/posts/',
+const WorkRoute = WorkRouteImport.update({
+  id: '/work',
+  path: '/work',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProposalSemaPetCareRoute = ProposalSemaPetCareRouteImport.update({
-  id: '/proposal/sema-pet-care',
-  path: '/proposal/sema-pet-care',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PostsSlugRoute = PostsSlugRouteImport.update({
-  id: '/posts/$slug',
-  path: '/posts/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ForVetClinicsRoute = ForVetClinicsRouteImport.update({
-  id: '/for/vet-clinics',
-  path: '/for/vet-clinics',
+const ForBusinessesRoute = ForBusinessesRouteImport.update({
+  id: '/for/businesses',
+  path: '/for/businesses',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForRecruitersRoute = ForRecruitersRouteImport.update({
@@ -65,9 +49,19 @@ const ForRecruitersRoute = ForRecruitersRouteImport.update({
   path: '/for/recruiters',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ForBusinessesRoute = ForBusinessesRouteImport.update({
-  id: '/for/businesses',
-  path: '/for/businesses',
+const ForVetClinicsRoute = ForVetClinicsRouteImport.update({
+  id: '/for/vet-clinics',
+  path: '/for/vet-clinics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostsIndexRoute = PostsIndexRouteImport.update({
+  id: '/posts/',
+  path: '/posts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostsSlugRoute = PostsSlugRouteImport.update({
+  id: '/posts/$slug',
+  path: '/posts/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -80,7 +74,6 @@ export interface FileRoutesByFullPath {
   '/for/recruiters': typeof ForRecruitersRoute
   '/for/vet-clinics': typeof ForVetClinicsRoute
   '/posts/$slug': typeof PostsSlugRoute
-  '/proposal/sema-pet-care': typeof ProposalSemaPetCareRoute
   '/posts/': typeof PostsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -92,7 +85,6 @@ export interface FileRoutesByTo {
   '/for/recruiters': typeof ForRecruitersRoute
   '/for/vet-clinics': typeof ForVetClinicsRoute
   '/posts/$slug': typeof PostsSlugRoute
-  '/proposal/sema-pet-care': typeof ProposalSemaPetCareRoute
   '/posts': typeof PostsIndexRoute
 }
 export interface FileRoutesById {
@@ -105,7 +97,6 @@ export interface FileRoutesById {
   '/for/recruiters': typeof ForRecruitersRoute
   '/for/vet-clinics': typeof ForVetClinicsRoute
   '/posts/$slug': typeof PostsSlugRoute
-  '/proposal/sema-pet-care': typeof ProposalSemaPetCareRoute
   '/posts/': typeof PostsIndexRoute
 }
 export interface FileRouteTypes {
@@ -119,7 +110,6 @@ export interface FileRouteTypes {
     | '/for/recruiters'
     | '/for/vet-clinics'
     | '/posts/$slug'
-    | '/proposal/sema-pet-care'
     | '/posts/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -131,7 +121,6 @@ export interface FileRouteTypes {
     | '/for/recruiters'
     | '/for/vet-clinics'
     | '/posts/$slug'
-    | '/proposal/sema-pet-care'
     | '/posts'
   id:
     | '__root__'
@@ -143,7 +132,6 @@ export interface FileRouteTypes {
     | '/for/recruiters'
     | '/for/vet-clinics'
     | '/posts/$slug'
-    | '/proposal/sema-pet-care'
     | '/posts/'
   fileRoutesById: FileRoutesById
 }
@@ -156,24 +144,16 @@ export interface RootRouteChildren {
   ForRecruitersRoute: typeof ForRecruitersRoute
   ForVetClinicsRoute: typeof ForVetClinicsRoute
   PostsSlugRoute: typeof PostsSlugRoute
-  ProposalSemaPetCareRoute: typeof ProposalSemaPetCareRoute
   PostsIndexRoute: typeof PostsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/work': {
-      id: '/work'
-      path: '/work'
-      fullPath: '/work'
-      preLoaderRoute: typeof WorkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/404': {
-      id: '/404'
-      path: '/404'
-      fullPath: '/404'
-      preLoaderRoute: typeof R404RouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$': {
@@ -183,39 +163,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/404': {
+      id: '/404'
+      path: '/404'
+      fullPath: '/404'
+      preLoaderRoute: typeof R404RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/posts/': {
-      id: '/posts/'
-      path: '/posts'
-      fullPath: '/posts/'
-      preLoaderRoute: typeof PostsIndexRouteImport
+    '/work': {
+      id: '/work'
+      path: '/work'
+      fullPath: '/work'
+      preLoaderRoute: typeof WorkRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/proposal/sema-pet-care': {
-      id: '/proposal/sema-pet-care'
-      path: '/proposal/sema-pet-care'
-      fullPath: '/proposal/sema-pet-care'
-      preLoaderRoute: typeof ProposalSemaPetCareRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/posts/$slug': {
-      id: '/posts/$slug'
-      path: '/posts/$slug'
-      fullPath: '/posts/$slug'
-      preLoaderRoute: typeof PostsSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/for/vet-clinics': {
-      id: '/for/vet-clinics'
-      path: '/for/vet-clinics'
-      fullPath: '/for/vet-clinics'
-      preLoaderRoute: typeof ForVetClinicsRouteImport
+    '/for/businesses': {
+      id: '/for/businesses'
+      path: '/for/businesses'
+      fullPath: '/for/businesses'
+      preLoaderRoute: typeof ForBusinessesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/for/recruiters': {
@@ -225,11 +191,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForRecruitersRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/for/businesses': {
-      id: '/for/businesses'
-      path: '/for/businesses'
-      fullPath: '/for/businesses'
-      preLoaderRoute: typeof ForBusinessesRouteImport
+    '/for/vet-clinics': {
+      id: '/for/vet-clinics'
+      path: '/for/vet-clinics'
+      fullPath: '/for/vet-clinics'
+      preLoaderRoute: typeof ForVetClinicsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/posts/': {
+      id: '/posts/'
+      path: '/posts'
+      fullPath: '/posts/'
+      preLoaderRoute: typeof PostsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/posts/$slug': {
+      id: '/posts/$slug'
+      path: '/posts/$slug'
+      fullPath: '/posts/$slug'
+      preLoaderRoute: typeof PostsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -244,7 +224,6 @@ const rootRouteChildren: RootRouteChildren = {
   ForRecruitersRoute: ForRecruitersRoute,
   ForVetClinicsRoute: ForVetClinicsRoute,
   PostsSlugRoute: PostsSlugRoute,
-  ProposalSemaPetCareRoute: ProposalSemaPetCareRoute,
   PostsIndexRoute: PostsIndexRoute,
 }
 export const routeTree = rootRouteImport

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="640" height="1752" viewBox="0 0 640 1752">
+<title id="t">How I work with agents</title>
+<desc id="d">You give a lead session the goal, approvals and answers, and it returns a digest. The lead session hands outcomes to child sessions, where an orchestrator hands off work to six subagents and returns results with proof. The agents load skills, use the toolchain and call MCP services.</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e11d48"/></marker>
+</defs>
+<rect id="bg" x="0" y="0" width="640" height="1752" fill="#ffffff"/>
+<text data-box="bg" x="24" y="48" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#111111" text-anchor="start">How I work with agents</text>
+<rect id="b1" x="24" y="76" width="592" height="94" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text data-box="b1" x="40" y="108" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#111111" text-anchor="start">You</text>
+<text data-box="b1" x="40" y="134" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">set the goal · approve the plan</text>
+<text data-box="b1" x="40" y="156" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">answer the digest</text>
+<rect id="b2" x="24" y="178" width="592" height="64" fill="none" stroke="none"/>
+<polyline points="260,170 260,250" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ar)"/>
+<polyline points="380,250 380,170" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ar)"/>
+<text data-box="b2" x="248" y="216" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="end">goal, approval, answers</text>
+<text data-box="b2" x="392" y="216" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">digest</text>
+<rect id="lead" x="24" y="250" width="592" height="274" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+<text data-box="lead" x="40" y="284" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#e11d48" text-anchor="start">Lead session</text>
+<text data-box="lead" x="40" y="310" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">one project group · many repos and folders</text>
+<rect id="b3" x="40" y="328" width="560" height="72" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text data-box="b3" x="56" y="360" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#111111" text-anchor="start">Brief</text>
+<text data-box="b3" x="56" y="386" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">goal · rules</text>
+<rect id="b4" x="40" y="414" width="560" height="94" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text data-box="b4" x="56" y="446" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#111111" text-anchor="start">Digest</text>
+<text data-box="b4" x="56" y="472" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">needs you (max 3) · now · news</text>
+<text data-box="b4" x="56" y="494" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">suggestions (max 3)</text>
+<rect id="b5" x="24" y="532" width="592" height="74" fill="none" stroke="none"/>
+<polyline points="220,524 220,614" fill="none" stroke="#e11d48" stroke-width="1.5" marker-end="url(#arr)"/>
+<polyline points="330,614 330,524" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ar)"/>
+<text data-box="b5" x="208" y="574" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="end">outcomes, not steps</text>
+<text data-box="b5" x="342" y="562" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">result + proof</text>
+<text data-box="b5" x="342" y="584" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">(what ran, what it showed)</text>
+<rect x="40" y="630" width="576" height="494" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<rect x="32" y="622" width="576" height="494" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<rect id="child" x="24" y="614" width="576" height="494" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text data-box="child" x="40" y="648" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#111111" text-anchor="start">Child sessions</text>
+<text data-box="child" x="40" y="674" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#737373" text-anchor="start">one outcome each</text>
+<text data-box="child" x="40" y="696" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#737373" text-anchor="start">a model that fits the work</text>
+<rect id="b6" x="160" y="716" width="280" height="50" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text data-box="b6" x="176" y="748" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#111111" text-anchor="start">Orchestrator</text>
+<polyline points="300,766 300,806" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect id="b7" x="40" y="806" width="262" height="70" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text data-box="b7" x="54" y="834" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#111111" text-anchor="start" font-weight="bold">explorer</text>
+<text data-box="b7" x="54" y="858" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#737373" text-anchor="start">search code and docs</text>
+<rect id="b8" x="314" y="806" width="262" height="70" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text data-box="b8" x="328" y="834" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#111111" text-anchor="start" font-weight="bold">librarian</text>
+<text data-box="b8" x="328" y="858" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#737373" text-anchor="start">library docs</text>
+<rect id="b9" x="40" y="888" width="262" height="70" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text data-box="b9" x="54" y="916" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#111111" text-anchor="start" font-weight="bold">oracle</text>
+<text data-box="b9" x="54" y="940" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#737373" text-anchor="start">architecture, hard bugs</text>
+<rect id="b10" x="314" y="888" width="262" height="70" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text data-box="b10" x="328" y="916" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#111111" text-anchor="start" font-weight="bold">designer</text>
+<text data-box="b10" x="328" y="940" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#737373" text-anchor="start">UI</text>
+<rect id="b11" x="40" y="970" width="262" height="70" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text data-box="b11" x="54" y="998" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#111111" text-anchor="start" font-weight="bold">fixer</text>
+<text data-box="b11" x="54" y="1022" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#737373" text-anchor="start">bounded code changes</text>
+<rect id="b12" x="314" y="970" width="262" height="70" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text data-box="b12" x="328" y="998" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#111111" text-anchor="start" font-weight="bold">reviewer</text>
+<text data-box="b12" x="328" y="1022" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#737373" text-anchor="start">review, no edits</text>
+<text data-box="child" x="40" y="1070" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#737373" text-anchor="start">one active subagent of each type</text>
+<text data-box="child" x="40" y="1092" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#737373" text-anchor="start">at a time</text>
+<rect id="b13" x="128" y="1164" width="488" height="196" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text data-box="b13" x="144" y="1196" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#111111" text-anchor="start">Skills</text>
+<text data-box="b13" x="144" y="1222" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">74 skills, loaded when</text>
+<text data-box="b13" x="144" y="1244" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">a task matches</text>
+<text data-box="b13" x="144" y="1276" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">android 26</text>
+<text data-box="b13" x="384" y="1276" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">code-quality 6</text>
+<text data-box="b13" x="144" y="1298" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">ui-design 16</text>
+<text data-box="b13" x="384" y="1298" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">apple 4</text>
+<text data-box="b13" x="144" y="1320" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">kotlin-footguns 10</text>
+<text data-box="b13" x="384" y="1320" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">writing 3</text>
+<text data-box="b13" x="144" y="1342" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">agent-workflow 8</text>
+<text data-box="b13" x="384" y="1342" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">formal-methods 1</text>
+<rect id="b14" x="128" y="1384" width="488" height="226" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text data-box="b14" x="144" y="1416" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#111111" text-anchor="start">Toolchain</text>
+<text data-box="b14" x="144" y="1442" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">Mobile: Android SDK,</text>
+<text data-box="b14" x="144" y="1464" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">  android CLI, Maestro</text>
+<text data-box="b14" x="144" y="1486" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">Web: Chromium, Playwright</text>
+<text data-box="b14" x="144" y="1508" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">Checks: gitleaks,</text>
+<text data-box="b14" x="144" y="1530" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">  actionlint, shellcheck</text>
+<text data-box="b14" x="144" y="1552" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">Repo and release:</text>
+<text data-box="b14" x="144" y="1574" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">  gh, sops, cosign</text>
+<text data-box="b14" x="144" y="1596" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">Speed: uv, rtk, fff</text>
+<rect id="b15" x="128" y="1634" width="488" height="94" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text data-box="b15" x="144" y="1666" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#111111" text-anchor="start">MCP services</text>
+<text data-box="b15" x="144" y="1692" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">fff · Atlassian · Figma</text>
+<text data-box="b15" x="144" y="1714" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">librarian: context7 · gh_grep</text>
+<polyline points="56,1124 56,1674" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="56,1204 128,1204" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect id="b16" x="60" y="1178" width="64" height="22" fill="none" stroke="none"/>
+<text data-box="b16" x="64" y="1196" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">loads</text>
+<polyline points="56,1424 128,1424" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect id="b17" x="60" y="1398" width="64" height="22" fill="none" stroke="none"/>
+<text data-box="b17" x="64" y="1416" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">uses</text>
+<polyline points="56,1674 128,1674" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect id="b18" x="60" y="1648" width="64" height="22" fill="none" stroke="none"/>
+<text data-box="b18" x="64" y="1666" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" fill="#111111" text-anchor="start">calls</text>
+</svg>

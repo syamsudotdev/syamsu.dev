@@ -1,6 +1,5 @@
 import fs from 'node:fs/promises';
-import { remark } from 'remark';
-import stripMarkdown from 'strip-markdown';
+import { getPostExcerpt } from './src/lib/post-excerpt';
 
 async function generateSitemap() {
   const filenames = await fs.readdir('posts');
@@ -18,24 +17,11 @@ async function generateSitemap() {
         const dateMatch = content.match(/^date = (.*)$/m);
         const date = dateMatch ? new Date(dateMatch[1].trim()) : new Date();
 
-        // Generate description
-        const parts = content.split('+++');
-        const markdown = parts.length > 2 ? parts.slice(2).join('+++') : content;
-        
-        const file = await remark().use(stripMarkdown).process(markdown);
-        const text = String(file)
-          .split('\n')
-          .slice(1)
-          .join(' ')
-          .replace('<!--more-->', '')
-          .trim()
-          .slice(0, 200);
-
         return {
           title,
           slug,
           date,
-          short: text,
+          short: await getPostExcerpt(content),
         };
       })
   );

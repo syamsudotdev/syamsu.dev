@@ -1,7 +1,6 @@
 import { createServerFn } from '@tanstack/react-start';
 import { staticFunctionMiddleware } from '@tanstack/start-static-server-functions';
-import { remark } from 'remark';
-import stripMarkdown from 'strip-markdown';
+import { getPostExcerpt } from './post-excerpt';
 
 export const getPostContent = createServerFn({ method: 'GET' })
   .middleware([staticFunctionMiddleware])
@@ -42,18 +41,7 @@ export const getPostContent = createServerFn({ method: 'GET' })
         '""',
     );
 
-    const strippedMarkdown = await remark()
-      .use(stripMarkdown)
-      .process(content.substring(content.lastIndexOf('+++') + 3));
-
-    const short = strippedMarkdown
-      .toString()
-      .split('\n')
-      .slice(1)
-      .join(' ')
-      .trim()
-      .replace('<!--more-->', '')
-      .substring(0, 200);
+    const short = await getPostExcerpt(content);
     const post = content.replace('<!--more-->', '');
     return {
       title: title || '',

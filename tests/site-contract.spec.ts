@@ -241,7 +241,7 @@ const postDescriptions = [
   {
     path: '/posts/why-traditional-journaling-failed-me',
     description:
-      "I've tried it many times. I need it, too, my physician wants day-to-day data on how I'm doing. But every method assumes I can sit with a blank page and produce coherent paragraphs. I can't.  The probl",
+      "Here's what journaling looks like for me: open app, write two sentences, brain wanders, phone goes down, session over. Repeat until I give up.  I've tried it many times. I need it, too, my physician w",
   },
 ];
 

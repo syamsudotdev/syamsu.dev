@@ -1,8 +1,7 @@
 import fs from 'node:fs/promises';
 import { createServerFn } from '@tanstack/react-start';
 import { staticFunctionMiddleware } from '@tanstack/start-static-server-functions';
-import { remark } from 'remark';
-import stripMarkdown from 'strip-markdown';
+import { getPostExcerpt } from './post-excerpt';
 
 export const getPostFilenames = createServerFn({ method: 'GET' })
   .middleware([staticFunctionMiddleware])
@@ -67,21 +66,7 @@ export const getAllPosts = createServerFn({ method: 'GET' })
     return (await Promise.all(
       posts.map(async post => {
         const title = getPostTitle(post.content);
-        const strippedMarkdown = await remark()
-          .use(stripMarkdown)
-          .process(post.content.substring(post.content.lastIndexOf('+++')))
-          .then(result =>
-            result.toString().replaceAll('\uc2a0', ' ').replaceAll('\u00a0', ' ')
-          );
-
-        const short = strippedMarkdown
-          .toString()
-          .split('\n')
-          .slice(1)
-          .join(' ')
-          .trim()
-          .replace('<!--more-->', '')
-          .substring(0, 200);
+        const short = await getPostExcerpt(post.content);
 
         return {
           title,
@@ -122,19 +107,7 @@ export const getLatestPosts = createServerFn({ method: 'GET' })
     return (await Promise.all(
       postSorted.map(async post => {
         const title = getPostTitle(post.content);
-        const strippedMarkdown = await remark()
-          .use(stripMarkdown)
-          .process(post.content.substring(post.content.lastIndexOf('+++')))
-          .then(result => result.toString().replace('\uc2a0', ' '));
-
-        const short = strippedMarkdown
-          .toString()
-          .split('\n')
-          .slice(1)
-          .join(' ')
-          .trim()
-          .replace('<!--more-->', '')
-          .substring(0, 200);
+        const short = await getPostExcerpt(post.content);
 
         return {
           title,

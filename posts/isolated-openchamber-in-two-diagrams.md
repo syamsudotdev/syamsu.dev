@@ -153,7 +153,7 @@ These are my own working rules for the agents. The repository bundles some of th
 7. Give the folders to that user: `sudo chown -R <uid>:<gid> cache config data workspace`.
 8. Create the iOS signing folders and the password file. The container does not start without the file, even if you do not sign iOS apps. The README section "iOS Signing and Device Access" has the commands.
 9. Start the container: `docker compose up`.
-10. Open `http://localhost:3000` and enter the password.
+10. Open `http://localhost:3000` on the home PC. From a laptop or smartphone on the VPN, open `http://<home-PC VPN IP>:3000`. Enter the password.
 
 ## Side notes
 

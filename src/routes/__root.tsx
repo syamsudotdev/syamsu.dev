@@ -109,7 +109,7 @@ function ThemeToggle() {
   );
 }
 
-const indonesianRoutes = new Set(['/for/businesses', '/for/vet-clinics', '/proposal/sema-pet-care']);
+const indonesianRoutes = new Set(['/for/businesses', '/for/vet-clinics']);
 
 function normalizePathname(pathname: string) {
   return pathname.replace(/\/+$/, '') || '/';

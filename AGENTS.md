@@ -11,7 +11,6 @@ Personal brand and portfolio: help recruiters assess work and help suitable busi
 | `/` | English | Personal-brand route chooser |
 | `/work`, `/for/recruiters` | English | Work evidence and recruiter path |
 | `/for/businesses`, `/for/vet-clinics` | Indonesian | Business and veterinary paths |
-| `/proposal/sema-pet-care` | Indonesian | First business proposal; `noindex` |
 | `/posts`, `/posts/:slug` | English | Editorial writing |
 | unmatched routes | English | 404 |
 
@@ -22,8 +21,8 @@ See [information architecture](docs/information-architecture.md) for journeys.
 - Markdown owns intent and decisions; TypeScript owns rendered content; CSS owns tokens; tests own behavior.
 - Use Git history for rationale. Do not add stale “last updated” dates.
 - Generated files are not manually edited. `.opencode/` is out of scope.
-- Preserve Swiss/editorial restraint, accessible responsive behavior, and the proposal safety boundary in [design principles](docs/design-principles.md).
-- A business page is not evidence of a client relationship. Generic industry pages are indexable; named personalized proposals remain `noindex` until the subject approves publication. See [microsite rules](docs/microsite-template.md).
+- Preserve Swiss/editorial restraint and accessible responsive behavior in [design principles](docs/design-principles.md).
+- A business page is not evidence of a client relationship. Generic industry pages are indexable.
 
 ## Required verification
 

@@ -3,7 +3,7 @@ import { buildPageHead } from '../src/utils/seo';
 
 const routeChoices = ['/for/recruiters', '/for/businesses', '/work'] as const;
 const emailHref = 'mailto:hi@syamsu.dev';
-const indonesianRoutes = ['/for/businesses', '/for/vet-clinics', '/proposal/sema-pet-care'];
+const indonesianRoutes = ['/for/businesses', '/for/vet-clinics'];
 
 function collectServerFunctionErrors(page: Page) {
   const errors: string[] = [];
@@ -45,7 +45,7 @@ test('homepage route chooser fits a 360px mobile width', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
 
-test('Indonesian pages pass the mobile text overflow audit', async ({ page }) => {
+test('business pages pass the mobile text overflow audit', async ({ page }) => {
   for (const path of indonesianRoutes) {
     for (const width of [280, 320, 360, 390]) {
       await page.setViewportSize({ width, height: 640 });
@@ -144,7 +144,6 @@ test('Indonesian heading IDs follow required DOM order', async ({ page }) => {
   for (const { path, headingIds } of [
     { path: '/for/businesses', headingIds: ['ladder-heading', 'process-heading'] },
     { path: '/for/vet-clinics', headingIds: ['ladder-heading', 'journey-heading', 'context-heading'] },
-    { path: '/proposal/sema-pet-care', headingIds: ['ladder-heading', 'journey-heading', 'context-heading'] },
   ] as const) {
     await page.goto(path);
     for (const id of headingIds) {
@@ -161,7 +160,7 @@ test('Indonesian heading IDs follow required DOM order', async ({ page }) => {
 });
 
 test('business consultation areas use one email CTA and no WhatsApp link', async ({ page }) => {
-  for (const path of ['/for/businesses', '/for/vet-clinics', '/proposal/sema-pet-care']) {
+  for (const path of ['/for/businesses', '/for/vet-clinics']) {
     await page.goto(path);
     const contactArea = page.locator('section[aria-labelledby="contact-heading"]');
     const emailCta = contactArea.locator(`a[href="${emailHref}"]`);
@@ -172,22 +171,10 @@ test('business consultation areas use one email CTA and no WhatsApp link', async
   }
 });
 
-test('vet page is indexable and SEMA proposal is reachable but noindex', async ({ page }) => {
+test('vet page is indexable', async ({ page }) => {
   const vetResponse = await page.goto('/for/vet-clinics');
   expect(vetResponse?.ok()).toBe(true);
   await expect(page.locator('meta[name="robots"][content~="noindex"]')).toHaveCount(0);
-
-  const proposalResponse = await page.goto('/proposal/sema-pet-care');
-  expect(proposalResponse?.ok()).toBe(true);
-  await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-});
-
-test('public routes do not link to the SEMA proposal', async ({ page }) => {
-  for (const path of ['/', '/for/businesses', '/for/vet-clinics']) {
-    await page.goto(path);
-    await expect(page.locator('a[href="/proposal/sema-pet-care"]')).toHaveCount(0);
-  }
 });
 
 test('desktop keyboard navigation focuses its destination but history does not', async ({ page }) => {

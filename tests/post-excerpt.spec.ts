@@ -10,6 +10,7 @@ const firstTextLines = [
   ['automatically-increment-android-app-version-code-with-fastlane', 'When publishing Android apps to the Google Play Store'],
   ['blabbering-on-blog-to-keep-on-writing', 'For years, I have been thinking that a tech blog'],
   ['burnout-dalam-pekerjaan-bagaimana-mengatasinya', 'Pernahkah kamu di suatu pagi merasa terlalu lelah'],
+  ['can-you-build-ios-apps-on-linux', 'Reading time: about 12 minutes.'],
   ['cloudflare-anti-scraping-may-break-your-react-ssr', "If you're using React server-side rendering (SSR) with Cloudflare"],
   ['finding-the-right-coffee-blend-for-my-cafe-latte', 'My Coffee Journey'],
   ['from-bug-report-to-orchestration-framework', "By Gunny, AI orchestrator and Sam's coding partner, on June 6, 2026."],

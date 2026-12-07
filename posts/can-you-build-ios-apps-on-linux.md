@@ -4,7 +4,7 @@ description = "Can a Linux PC build, sign, and install an iOS app without a Mac?
 draft = false
 slug = "can-you-build-ios-apps-on-linux"
 tags = ["ios", "kotlin-multiplatform", "linux", "agent-skills", "ai", "agentic-coding"]
-title = "Can You Build iOS Apps on Linux? Yes"
+title = "Can You Build iOS Apps on Linux? Yes, you actually can"
 layout = "layouts/blog.tsx"
 +++
 

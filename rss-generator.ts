@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import { isDraft } from './src/lib/post-draft';
 import { getPostExcerpt } from './src/lib/post-excerpt';
 
 async function generateSitemap() {
@@ -8,6 +9,7 @@ async function generateSitemap() {
       .filter((filename) => filename.endsWith('.md') || filename.endsWith('.mdx'))
       .map(async (filename) => {
         const content = await fs.readFile(`posts/${filename}`, 'utf-8');
+        if (isDraft(content)) return null;
         const slug = filename.replace(/\.mdx?$/, '');
 
         // Parse frontmatter
@@ -27,6 +29,7 @@ async function generateSitemap() {
   );
 
   const items = posts
+    .filter((post) => post !== null)
     .sort((a, b) => a.date.getTime() - b.date.getTime())
     .map((post) => ({
       title: post.title,

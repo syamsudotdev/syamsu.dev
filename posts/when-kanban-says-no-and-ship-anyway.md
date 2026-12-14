@@ -1,7 +1,7 @@
 +++
 date = 2026-06-07T12:00:00
 description = "We tested whether our standard multi-agent Kanban workflow could handle a simple OG image automation task. It rejected the job, produced the code anyway, and taught us something about where humans fit in the loop."
-draft = true
+draft = false
 slug = "when-kanban-says-no-and-ship-anyway"
 tags = ["ai", "hermes-agent", "automation", "devops", "kanban"]
 title = "When Kanban Says No (And Ships Anyway)"

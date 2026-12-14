@@ -1,13 +1,19 @@
 import fs from 'node:fs/promises';
 import { createServerFn } from '@tanstack/react-start';
 import { staticFunctionMiddleware } from '@tanstack/start-static-server-functions';
+import { isDraft } from './post-draft';
 import { getPostExcerpt } from './post-excerpt';
 
+// Drafts are left out of every list, so prerendering never reaches their pages.
 export const getPostFilenames = createServerFn({ method: 'GET' })
   .middleware([staticFunctionMiddleware])
   .handler(
   async () => {
-    return await fs.readdir('posts');
+    const filenames = await fs.readdir('posts');
+    const drafts = await Promise.all(
+      filenames.map(async filename => isDraft(await fs.readFile(`posts/${filename}`, 'utf-8')))
+    );
+    return filenames.filter((_, index) => !drafts[index]);
   }
 );
 

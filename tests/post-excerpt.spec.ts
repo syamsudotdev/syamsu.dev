@@ -10,7 +10,7 @@ const firstTextLines = [
   ['automatically-increment-android-app-version-code-with-fastlane', 'When publishing Android apps to the Google Play Store'],
   ['blabbering-on-blog-to-keep-on-writing', 'For years, I have been thinking that a tech blog'],
   ['burnout-dalam-pekerjaan-bagaimana-mengatasinya', 'Pernahkah kamu di suatu pagi merasa terlalu lelah'],
-  ['can-you-build-ios-apps-on-linux', 'Reading time: about 12 minutes.'],
+  ['can-you-build-ios-apps-on-linux', 'Reading time: about 14 minutes.'],
   ['cloudflare-anti-scraping-may-break-your-react-ssr', "If you're using React server-side rendering (SSR) with Cloudflare"],
   ['finding-the-right-coffee-blend-for-my-cafe-latte', 'My Coffee Journey'],
   ['formal-verification-hype-cost-and-its-alternatives', 'Reading time: about 18 minutes.'],

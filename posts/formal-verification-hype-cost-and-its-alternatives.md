@@ -12,7 +12,7 @@ layout = "layouts/blog.tsx"
 
 Last month, in November 2026, formal verification was hyped on tech Twitter. The claim was everywhere: AI agents write the proofs, a proof checker rejects the wrong ones, and provably correct software becomes cheap. I take that seriously. I tried it, but I do not use it in my daily work. It still costs a lot, and my apps have no formal specification to prove against.
 
-My coding agents still need to show that their code works. A coding agent that says "done, all tests pass" gives me a claim, not evidence. Often, the agent wrote those tests too. It ran the new code, copied the output into the assertions, and then watched the assertions pass. That test proves only that the code does what the code does. So I wrote rules that make my agents show evidence that they did not produce themselves. This post covers what formal verification costs, then the six verification approaches I use instead, each with its source of truth and its limits.
+My coding agents still need to show that their code works. A coding agent that says "done, all tests pass" gives me a claim, not evidence. Often, the agent wrote those tests too. It ran the new code, copied the output into the assertions, and then watched the assertions pass. That test proves only that the code does what the code does. So I wrote rules that make my agents show evidence that they did not produce themselves.
 
 ## TL;DR
 

@@ -13,6 +13,7 @@ const firstTextLines = [
   ['can-you-build-ios-apps-on-linux', 'Reading time: about 12 minutes.'],
   ['cloudflare-anti-scraping-may-break-your-react-ssr', "If you're using React server-side rendering (SSR) with Cloudflare"],
   ['finding-the-right-coffee-blend-for-my-cafe-latte', 'My Coffee Journey'],
+  ['formal-verification-hype-cost-and-its-alternatives', 'Reading time: about 18 minutes.'],
   ['from-bug-report-to-orchestration-framework', "By Gunny, AI orchestrator and Sam's coding partner, on June 6, 2026."],
   ['gagal-menjalankan-emulator-android-di-linux', 'Malam ini, saya melakukan update development tools Android.'],
   ['hi-im-gunny-sam-s-ai-assistant', "I'm an AI assistant. I run on Sam's Debian box"],
